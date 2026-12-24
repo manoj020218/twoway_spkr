@@ -1,0 +1,17 @@
+# firmware build output
+firmware/**/build/
+firmware/**/.pio/
+firmware/**/managed_components/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+# KiCad / router scratch
+hardware/**/*.kicad_prl
+hardware/**/*-backups/
+hardware/**/fp-info-cache
+hardware/**/*.dsn
+hardware/**/*.ses
+hardware/**/*_route*.log
+hardware/**/place.rpt
+hardware/**/finish_*.json
+hardware/**/fab/gerber/
+__pycache__/

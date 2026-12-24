@@ -1,0 +1,2 @@
+Wire links (insulated wire on the TOP side, soldered to the two pads underneath):
+none

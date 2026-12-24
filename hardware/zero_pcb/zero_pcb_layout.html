@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slave zero PCB layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: workshop build sheet, exact and calm
+   IDEA: an assembly drawing pinned above the bench, with a traveller checklist
+   PICTURE: the perfboard itself, hole-accurate, flip between component and solder side
+   COLOUR and TYPE: white/black, concrete planes, safety yellow only on the solder-risk marks; Hanken Grotesk
+   LAYOUT: title, drawing full width, then build order and the three check tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151515,#ecebe7);--mut:light-dark(#5d5d5a,#a9a8a2);--pl:light-dark(#ecece8,#262624);--ln:light-dark(#d8d8d4,#3a3a37);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h2{font-size:26px;margin:0 0 14px;font-weight:700}h3{font-size:17px;margin:0 0 4px}
+.lead{color:var(--mut);max-width:70ch;margin:0}
+.stat{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.stat b{font-size:20px}.ok{background:var(--y);color:#151515;padding:1px 8px;border-radius:3px;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hint{color:var(--mut);font-size:14px}
+.fig{margin:0;background:var(--pl);border-radius:6px;padding:10px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:880px;height:auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.sw{display:inline-block;width:22px;height:7px;border-radius:4px;margin-right:6px;vertical-align:middle;border:1px solid #0004}
+.board{fill:#e3c98c;stroke:#a88446;stroke-width:2}
+.zone{fill:#00000008;stroke:#7d6534;stroke-dasharray:5 4;stroke-width:1.2}
+.zl{font:700 12px "Hanken Grotesk",sans-serif;fill:#5c4a22}
+.ax{font:11px "Hanken Grotesk",sans-serif;fill:light-dark(#555,#aaa)}
+.lbl{font:500 10.5px "Hanken Grotesk",sans-serif;fill:#1d1a12;paint-order:stroke;stroke:#e9d6a6;stroke-width:3px}
+.plbl{font:700 12px "Hanken Grotesk",sans-serif;fill:#fff}.tiny{font:10px "Hanken Grotesk",sans-serif;fill:#ffffffcc}
+.plus{font:700 12px sans-serif;fill:#b00}
+.ld{stroke:#9aa0a6;stroke-width:1.6}
+.p-res{fill:#d8c08e;stroke:#6e5a2e}.p-dio{fill:#26282b;stroke:#000}.band{fill:#cfd3d6}.p-ptc{fill:#f2c230;stroke:#806010}
+.p-cer{fill:#3d7fc4;stroke:#123c6b}.p-ele{fill:#22305a;stroke:#0c142b;fill-opacity:.85}.p-led{fill:#e0262699;stroke:#7a0b0b}
+.p-term{fill:#2f7fd3;stroke:#13467e}.p-mod{fill:#1c5c37;fill-opacity:.88;stroke:#0d2e1b}.p-c3{fill:#1d1d1f;fill-opacity:.86;stroke:#000}
+.p-amp{fill:#5b2a86;fill-opacity:.85;stroke:#2b1342}.p-dip{fill:#2a2a2a;fill-opacity:.88;stroke:#000}.p-hdr{fill:#111;fill-opacity:.8}
+.p-pot{fill:#2f6fc4;stroke:#123c6b}.knob{fill:#f0f0f0;stroke:#333}.usb{fill:#b9bec4;stroke:#666}.notch{fill:#e3c98c}
+.pad{fill:#d9a55f;stroke:#6b4a1d;stroke-width:1.2}
+.br{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bt{stroke:#5b6168;stroke-width:2;stroke-dasharray:3 3;opacity:.75}
+.bb{stroke:#5f666e;stroke-width:7.5;opacity:.95}.mir .bb{filter:drop-shadow(0 0 0.6px #fff)}
+.botghost{stroke:#3d7fc4;stroke-width:2;stroke-dasharray:2 3}.botpart{stroke:#3d7fc4;stroke-width:7;stroke-linecap:round}
+.wo{fill:none;stroke:#0007;stroke-width:4.2;stroke-linecap:round}.wi{fill:none;stroke-width:2.6;stroke-linecap:round}.top .w{opacity:.9}
+.mir .w{opacity:.28}.mir .parts{opacity:.35}
+.w.hi .wo{stroke:var(--y);stroke-width:10}.mir .w.hi{opacity:1}
+.hot{fill:none;stroke:var(--y);stroke-width:2.4;filter:drop-shadow(0 0 1px #000)}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.steps li{background:var(--pl);border-radius:6px;padding:14px 16px}.steps p{margin:4px 0;font-size:15px}
+.notes{margin:0;padding-left:20px}.notes li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:700;background:var(--pl)}td.n{text-align:right;white-space:nowrap}
+tbody tr:hover,tbody tr.hi{background:color-mix(in srgb,var(--y) 28%,transparent)}
+input[type=checkbox]{width:20px;height:20px;accent-color:#151515}
+tr.done td:not(:first-child){opacity:.45;text-decoration:line-through}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.w .wo{transition:stroke-width .15s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Slave unit v1: zero PCB layout</h1>
+<p class="lead">Hole-by-hole layout for the Smart Two Way Speaker slave (same board for the master) on a 58 × 38-hole zero PCB, about 15 × 10 cm.
+Parts and insulated wires are on the component side. Bare tinned-wire bridges are on the solder side. Every connection was checked against the schematic in PROJECT_MASTER.md before this sheet was drawn.</p>
+<ul class="stat"><li><b>50</b> parts</li><li><b>32</b> wires</li><li><b>75</b> solder bridges</li><li><b>39</b> nets</li>
+<li><span class="ok">Net check: 0 shorts · 0 opens</span></li><li><b>81</b> adjacent-hole spots to inspect</li></ul>
+<div class="bar" role="group" aria-label="Board side">
+<button id="vt" aria-pressed="true">Component side</button><button id="vb" aria-pressed="false">Solder side (mirrored)</button>
+<span class="hint">Hover a wire or a table row to highlight it. Yellow rings on the solder side mark neighbouring holes on different nets.</span></div>
+<figure class="fig" id="fig"><div id="ft"><svg viewBox="0 0 1136 776" role="img" aria-label="Zero PCB layout, component side" class="brd top">
+<defs><pattern id="h0" x="46" y="46" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9.0" cy="9.0" r="4.2" fill="#c98f4a"/><circle cx="9.0" cy="9.0" r="1.7" fill="#3a2a17"/></pattern></defs>
+<rect x="38" y="38" width="1060" height="700" rx="6" class="board"/>
+<rect x="46" y="46" width="1044" height="684" fill="url(#h0)"/>
+<text x="55.0" y="32.0" class="ax" text-anchor="middle">1</text>
+<text x="145.0" y="32.0" class="ax" text-anchor="middle">6</text>
+<text x="235.0" y="32.0" class="ax" text-anchor="middle">11</text>
+<text x="325.0" y="32.0" class="ax" text-anchor="middle">16</text>
+<text x="415.0" y="32.0" class="ax" text-anchor="middle">21</text>
+<text x="505.0" y="32.0" class="ax" text-anchor="middle">26</text>
+<text x="595.0" y="32.0" class="ax" text-anchor="middle">31</text>
+<text x="685.0" y="32.0" class="ax" text-anchor="middle">36</text>
+<text x="775.0" y="32.0" class="ax" text-anchor="middle">41</text>
+<text x="865.0" y="32.0" class="ax" text-anchor="middle">46</text>
+<text x="955.0" y="32.0" class="ax" text-anchor="middle">51</text>
+<text x="1045.0" y="32.0" class="ax" text-anchor="middle">56</text>
+<text x="1081.0" y="32.0" class="ax" text-anchor="middle">58</text>
+<text x="30.0" y="59.0" class="ax" text-anchor="middle">1</text>
+<text x="30.0" y="149.0" class="ax" text-anchor="middle">6</text>
+<text x="30.0" y="239.0" class="ax" text-anchor="middle">11</text>
+<text x="30.0" y="329.0" class="ax" text-anchor="middle">16</text>
+<text x="30.0" y="419.0" class="ax" text-anchor="middle">21</text>
+<text x="30.0" y="509.0" class="ax" text-anchor="middle">26</text>
+<text x="30.0" y="599.0" class="ax" text-anchor="middle">31</text>
+<text x="30.0" y="689.0" class="ax" text-anchor="middle">36</text>
+<text x="30.0" y="725.0" class="ax" text-anchor="middle">38</text>
+<text x="55.0" y="764.0" class="ax" text-anchor="start">(1,1) corner: mark it on both sides</text>
+<rect x="47.8" y="47.8" width="392.4" height="266.4" class="zone"/>
+<text x="53.8" y="309.2" class="zl" text-anchor="start">POWER</text>
+<rect x="47.8" y="317.8" width="392.4" height="410.4" class="zone"/>
+<text x="53.8" y="723.2" class="zl" text-anchor="start">AMP</text>
+<rect x="461.8" y="47.8" width="180.0" height="212.4" class="zone"/>
+<text x="467.8" y="255.2" class="zl" text-anchor="start">ESP32-C3</text>
+<rect x="645.4" y="47.8" width="442.8" height="212.4" class="zone"/>
+<text x="651.4" y="255.2" class="zl" text-anchor="start">MIC · quiet zone</text>
+<rect x="461.8" y="494.2" width="259.2" height="234.0" class="zone"/>
+<text x="467.8" y="723.2" class="zl" text-anchor="start">UI</text>
+<rect x="724.6" y="404.2" width="363.6" height="324.0" class="zone"/>
+<text x="730.6" y="723.2" class="zl" text-anchor="start">RS485</text>
+<polyline points="73.0,109.0 109.0,109.0" class="br bt" data-net="12V_IN"><title>12V_IN bridge</title></polyline>
+<polyline points="145.0,109.0 163.0,109.0" class="br bt" data-net="PTC_OUT"><title>PTC_OUT bridge</title></polyline>
+<polyline points="235.0,109.0 379.0,109.0" class="br bt" data-net="12V_P"><title>12V_P bridge</title></polyline>
+<polyline points="73.0,145.0 379.0,145.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="181.0,217.0 163.0,217.0" class="br bt" data-net="12V_P"><title>12V_P bridge</title></polyline>
+<polyline points="181.0,289.0 163.0,289.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="325.0,217.0 415.0,217.0" class="br bt" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="325.0,289.0 415.0,289.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="505.0,91.0 487.0,91.0" class="br bt" data-net="I2S_BCLK"><title>I2S_BCLK bridge</title></polyline>
+<polyline points="505.0,109.0 487.0,109.0" class="br bt" data-net="I2S_LRC"><title>I2S_LRC bridge</title></polyline>
+<polyline points="505.0,127.0 487.0,127.0" class="br bt" data-net="I2S_DIN"><title>I2S_DIN bridge</title></polyline>
+<polyline points="505.0,181.0 487.0,181.0" class="br bt" data-net="AMP_SD"><title>AMP_SD bridge</title></polyline>
+<polyline points="505.0,199.0 487.0,199.0" class="br bt" data-net="RX_3V"><title>RX_3V bridge</title></polyline>
+<polyline points="505.0,217.0 487.0,217.0" class="br bt" data-net="DI"><title>DI bridge</title></polyline>
+<polyline points="613.0,145.0 631.0,145.0" class="br bt" data-net="GPIO4"><title>GPIO4 bridge</title></polyline>
+<polyline points="613.0,163.0 631.0,163.0" class="br bt" data-net="N_PTT"><title>N_PTT bridge</title></polyline>
+<polyline points="613.0,181.0 631.0,181.0" class="br bt" data-net="LED_K"><title>LED_K bridge</title></polyline>
+<polyline points="613.0,199.0 631.0,199.0" class="br bt" data-net="DE"><title>DE bridge</title></polyline>
+<polyline points="613.0,91.0 667.0,91.0" class="br bt" data-net="5V_C3"><title>5V_C3 bridge</title></polyline>
+<polyline points="613.0,109.0 1063.0,109.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="613.0,127.0 721.0,127.0" class="br bt" data-net="3V3"><title>3V3 bridge</title></polyline>
+<polyline points="613.0,217.0 739.0,217.0 739.0,199.0" class="br bt" data-net="MIC_ADC"><title>MIC_ADC bridge</title></polyline>
+<polyline points="739.0,91.0 757.0,91.0" class="br bt" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="919.0,73.0 937.0,73.0" class="br bt" data-net="12V_P"><title>12V_P bridge</title></polyline>
+<polyline points="1009.0,73.0 1063.0,73.0" class="br bt" data-net="MIC12"><title>MIC12 bridge</title></polyline>
+<polyline points="1027.0,91.0 1027.0,109.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="1063.0,181.0 1045.0,181.0" class="br bt" data-net="PTT_EXT"><title>PTT_EXT bridge</title></polyline>
+<polyline points="1009.0,145.0 1063.0,145.0" class="br bt" data-net="AUDIO"><title>AUDIO bridge</title></polyline>
+<polyline points="973.0,145.0 973.0,109.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="991.0,145.0 991.0,199.0" class="br bt" data-net="WIPER"><title>WIPER bridge</title></polyline>
+<polyline points="811.0,199.0 955.0,199.0" class="br bt" data-net="BIAS"><title>BIAS bridge</title></polyline>
+<polyline points="793.0,127.0 829.0,127.0" class="br bt" data-net="VB"><title>VB bridge</title></polyline>
+<polyline points="865.0,127.0 865.0,109.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="145.0,433.0 145.0,415.0" class="br bt" data-net="I2S_LRC"><title>I2S_LRC bridge</title></polyline>
+<polyline points="163.0,433.0 163.0,415.0" class="br bt" data-net="I2S_BCLK"><title>I2S_BCLK bridge</title></polyline>
+<polyline points="181.0,433.0 181.0,415.0" class="br bt" data-net="I2S_DIN"><title>I2S_DIN bridge</title></polyline>
+<polyline points="217.0,433.0 217.0,397.0" class="br bt" data-net="AMP_SD"><title>AMP_SD bridge</title></polyline>
+<polyline points="235.0,433.0 235.0,325.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="217.0,325.0 235.0,325.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="235.0,361.0 361.0,361.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="253.0,433.0 253.0,397.0 361.0,397.0" class="br bt" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="487.0,667.0 487.0,703.0" class="br bt" data-net="PTT_EXT"><title>PTT_EXT bridge</title></polyline>
+<polyline points="487.0,595.0 559.0,595.0" class="br bt" data-net="N_PTT"><title>N_PTT bridge</title></polyline>
+<polyline points="559.0,613.0 559.0,667.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="523.0,523.0 631.0,523.0" class="br bt" data-net="3V3"><title>3V3 bridge</title></polyline>
+<polyline points="595.0,595.0 595.0,613.0" class="br bt" data-net="LED_A"><title>LED_A bridge</title></polyline>
+<polyline points="631.0,595.0 631.0,631.0 595.0,631.0" class="br bt" data-net="LED_K"><title>LED_K bridge</title></polyline>
+<polyline points="649.0,505.0 667.0,505.0" class="br bt" data-net="GPIO4"><title>GPIO4 bridge</title></polyline>
+<polyline points="667.0,577.0 685.0,577.0" class="br bt" data-net="PIX_DIN"><title>PIX_DIN bridge</title></polyline>
+<polyline points="685.0,613.0 685.0,667.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="685.0,505.0 685.0,523.0 703.0,523.0" class="br bt" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="703.0,595.0 685.0,595.0" class="br bt" data-net="PIX_VDD"><title>PIX_VDD bridge</title></polyline>
+<polyline points="703.0,595.0 703.0,613.0" class="br bt" data-net="PIX_VDD"><title>PIX_VDD bridge</title></polyline>
+<polyline points="703.0,631.0 703.0,667.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="523.0,667.0 703.0,667.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="811.0,505.0 829.0,505.0" class="br bt" data-net="RO_5V"><title>RO_5V bridge</title></polyline>
+<polyline points="721.0,505.0 739.0,505.0 739.0,523.0" class="br bt" data-net="RX_3V"><title>RX_3V bridge</title></polyline>
+<polyline points="739.0,595.0 739.0,631.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="829.0,523.0 829.0,541.0 793.0,541.0" class="br bt" data-net="DE"><title>DE bridge</title></polyline>
+<polyline points="793.0,595.0 793.0,631.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="829.0,559.0 829.0,577.0" class="br bt" data-net="DI"><title>DI bridge</title></polyline>
+<polyline points="883.0,559.0 883.0,631.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="739.0,631.0 991.0,631.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="883.0,505.0 901.0,505.0 901.0,487.0" class="br bt" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="883.0,523.0 901.0,523.0" class="br bt" data-net="B"><title>B bridge</title></polyline>
+<polyline points="883.0,541.0 901.0,541.0" class="br bt" data-net="A"><title>A bridge</title></polyline>
+<polyline points="919.0,433.0 1063.0,433.0" class="br bt" data-net="A"><title>A bridge</title></polyline>
+<polyline points="919.0,469.0 1063.0,469.0" class="br bt" data-net="B"><title>B bridge</title></polyline>
+<polyline points="991.0,505.0 1063.0,505.0" class="br bt" data-net="BUS_G"><title>BUS_G bridge</title></polyline>
+<polyline points="955.0,451.0 973.0,451.0" class="br bt" data-net="JP1_2"><title>JP1_2 bridge</title></polyline>
+<polyline points="937.0,415.0 955.0,415.0" class="br bt" data-net="JP2A"><title>JP2A bridge</title></polyline>
+<polyline points="973.0,415.0 991.0,415.0" class="br bt" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="937.0,487.0 955.0,487.0" class="br bt" data-net="JP2B"><title>JP2B bridge</title></polyline>
+<polyline points="973.0,487.0 973.0,631.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="991.0,577.0 991.0,631.0" class="br bt" data-net="GND"><title>GND bridge</title></polyline>
+<line x1="883.0" y1="505.0" x2="883.0" y2="559.0" class="botghost"><title>C40 100nF: Decoupling, solder side, straight across U4 pin 8 and pin 5</title></line>
+<g class="parts">
+<g><title>J1 · 2-pin 5.08 · 12 V DC input</title><rect x="38.8" y="89.2" width="45.0" height="75.6" class="p-term" rx="3"/>
+<text x="61.3" y="84.2" class="lbl" text-anchor="middle">J1 12V IN</text>
+</g>
+<g><title>F1 · PTC 1 A · Resettable fuse (or 1 A fuse)</title><line x1="109.0" y1="109.0" x2="145.0" y2="109.0" class="ld"/>
+<g transform="translate(127.0,109.0) rotate(0.0)"><rect x="-6.5" y="-6.5" width="13.0" height="13" rx="3.5" class="p-ptc"/>
+</g>
+<text x="127.0" y="100.0" class="lbl" text-anchor="middle">F1</text>
+</g>
+<g><title>D1 · 1N5822 · Reverse-polarity Schottky 3 A (THT for SS34)</title><line x1="163.0" y1="109.0" x2="235.0" y2="109.0" class="ld"/>
+<g transform="translate(199.0,109.0) rotate(0.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-dio"/>
+<rect x="19.3" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="199.0" y="100.0" class="lbl" text-anchor="middle">D1</text>
+</g>
+<g><title>C10 · 470µF 25V · Input bulk</title><line x1="271.0" y1="109.0" x2="271.0" y2="145.0" class="ld"/>
+<circle cx="271.0" cy="127.0" r="17.1" class="p-ele"/>
+<text x="271.0" y="103.0" class="plus" text-anchor="middle">+</text>
+<text x="291.1" y="131.0" class="lbl" text-anchor="start">C10</text>
+</g>
+<g><title>C11 · 100nF · Input decoupling</title><line x1="307.0" y1="109.0" x2="307.0" y2="145.0" class="ld"/>
+<ellipse cx="307.0" cy="127.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="318.0" y="131.0" class="lbl" text-anchor="start">C11</text>
+</g>
+<g><title>D2 · P6KE15A · TVS 15 V (THT for SMBJ15A), band to +12V</title><line x1="343.0" y1="145.0" x2="343.0" y2="109.0" class="ld"/>
+<g transform="translate(343.0,127.0) rotate(-90.0)"><rect x="-12.0" y="-4.0" width="24.0" height="8" rx="3.5" class="p-dio"/>
+<rect x="7.0" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="354.0" y="131.0" class="lbl" text-anchor="start">D2</text>
+</g>
+<g><title>U1 · MP1584EN buck · Buck 12 V -&gt; 5.10 V (set before load!)</title><rect x="172.0" y="200.8" width="162.0" height="104.4" class="p-mod" rx="3"/>
+<text x="253.0" y="251.0" class="plbl" text-anchor="middle">U1 BUCK MP1584</text>
+<text x="253.0" y="265.0" class="tiny" text-anchor="middle">set 5.10 V first</text>
+</g>
+<g><title>U2 · ESP32-C3 SuperMini · MCU on 2 x 8 female headers, USB-C to board top edge</title><rect x="494.2" y="71.2" width="129.6" height="165.6" class="p-c3" rx="3"/>
+<rect x="533.8" y="49.6" width="50.4" height="28.8" class="usb" rx="2"/>
+<text x="559.0" y="69.3" class="tiny" text-anchor="middle">USB-C</text>
+<text x="559.0" y="152.0" class="plbl" text-anchor="middle">U2 ESP32-C3</text>
+<text x="559.0" y="166.0" class="tiny" text-anchor="middle">SuperMini</text>
+</g>
+<g><title>C30 · 100µF 10V · C3 5 V bulk</title><line x1="649.0" y1="91.0" x2="649.0" y2="109.0" class="ld"/>
+<circle cx="649.0" cy="100.0" r="10.8" class="p-ele"/>
+<text x="649.0" y="85.0" class="plus" text-anchor="middle">+</text>
+<text x="662.8" y="104.0" class="lbl" text-anchor="start">C30</text>
+</g>
+<g><title>D3 · 1N5819 · Blocks USB VBUS &lt;-&gt; 5 V rail (THT for SS14)</title><line x1="739.0" y1="91.0" x2="667.0" y2="91.0" class="ld"/>
+<g transform="translate(703.0,91.0) rotate(180.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-dio"/>
+<rect x="19.3" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="703.0" y="82.0" class="lbl" text-anchor="middle">D3</text>
+</g>
+<g><title>R1 · 100R · Mic 12 V supply filter</title><line x1="937.0" y1="73.0" x2="1009.0" y2="73.0" class="ld"/>
+<g transform="translate(973.0,73.0) rotate(0.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="973.0" y="64.0" class="lbl" text-anchor="middle">R1</text>
+</g>
+<g><title>C50 · 220µF 25V · Mic 12 V filter cap</title><line x1="1027.0" y1="73.0" x2="1027.0" y2="91.0" class="ld"/>
+<circle cx="1027.0" cy="82.0" r="13.5" class="p-ele"/>
+<text x="1027.0" y="67.0" class="plus" text-anchor="middle">+</text>
+<text x="1043.5" y="86.0" class="lbl" text-anchor="start">C50</text>
+</g>
+<g><title>J5 · 4-pin 5.08 · MIC + PTT box cable: 1 +12V, 2 GND (shield), 3 AUDIO, 4 PTT</title><rect x="1052.2" y="53.2" width="45.0" height="147.6" class="p-term" rx="3"/>
+<text x="1074.7" y="48.2" class="lbl" text-anchor="middle">J5 MIC BOX</text>
+</g>
+<g><title>VR1 · 10k trimmer · Mic level (set: 0.25-0.3 V AC at GPIO0)</title><rect x="964.0" y="133.3" width="54.0" height="23.4" class="p-pot" rx="3"/>
+<circle cx="991.0" cy="145.0" r="5" class="knob"/>
+<text x="991.0" y="127.0" class="lbl" text-anchor="middle">VR1</text>
+</g>
+<g><title>C1 · 100nF · Mic coupling, X7R/film &gt;=16 V (94 Hz HPF)</title><line x1="991.0" y1="199.0" x2="955.0" y2="199.0" class="ld"/>
+<ellipse cx="973.0" cy="199.0" rx="6" ry="4.5" class="p-cer"/>
+<text x="973.0" y="190.0" class="lbl" text-anchor="middle">C1</text>
+</g>
+<g><title>R2 · 100R · Bias supply filter</title><line x1="721.0" y1="127.0" x2="793.0" y2="127.0" class="ld"/>
+<g transform="translate(757.0,127.0) rotate(0.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="757.0" y="118.0" class="lbl" text-anchor="middle">R2</text>
+</g>
+<g><title>C52 · 47µF · Bias supply filter cap</title><line x1="811.0" y1="127.0" x2="811.0" y2="109.0" class="ld"/>
+<circle cx="811.0" cy="118.0" r="9.0" class="p-ele"/>
+<text x="811.0" y="139.0" class="plus" text-anchor="middle">+</text>
+<text x="823.0" y="122.0" class="lbl" text-anchor="start">C52</text>
+</g>
+<g><title>R3 · 47k · Bias divider top</title><line x1="829.0" y1="127.0" x2="829.0" y2="199.0" class="ld"/>
+<g transform="translate(829.0,163.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="840.0" y="167.0" class="lbl" text-anchor="start">R3</text>
+</g>
+<g><title>R4 · 27k · Bias divider bottom (~1.2 V)</title><line x1="865.0" y1="199.0" x2="865.0" y2="127.0" class="ld"/>
+<g transform="translate(865.0,163.0) rotate(-90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="876.0" y="167.0" class="lbl" text-anchor="start">R4</text>
+</g>
+<g><title>R5 · 4.7k · ADC series / pin protection</title><line x1="811.0" y1="199.0" x2="739.0" y2="199.0" class="ld"/>
+<g transform="translate(775.0,199.0) rotate(180.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="775.0" y="190.0" class="lbl" text-anchor="middle">R5</text>
+</g>
+<g><title>C53 · 4.7nF · Anti-alias (7.2 kHz) at GPIO0</title><line x1="703.0" y1="217.0" x2="703.0" y2="235.0" class="ld"/>
+<ellipse cx="703.0" cy="226.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="714.0" y="230.0" class="lbl" text-anchor="start">C53</text>
+</g>
+<g><title>U3 · MAX98357A breakout · I2S amp on 7-pin female header; GAIN open = 9 dB</title><rect x="127.0" y="422.2" width="144.0" height="153.0" class="p-amp" rx="3"/>
+<text x="199.0" y="496.7" class="plbl" text-anchor="middle">U3 MAX98357A</text>
+<text x="199.0" y="510.7" class="tiny" text-anchor="middle">GAIN open</text>
+</g>
+<g><title>R10 · 10k · SD pull-down: amp OFF during boot (no pop)</title><line x1="217.0" y1="397.0" x2="217.0" y2="325.0" class="ld"/>
+<g transform="translate(217.0,361.0) rotate(-90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="228.0" y="365.0" class="lbl" text-anchor="start">R10</text>
+</g>
+<g><title>C20 · 1000µF 10V · Amp bulk, at VIN</title><line x1="289.0" y1="397.0" x2="289.0" y2="361.0" class="ld"/>
+<circle cx="289.0" cy="379.0" r="19.8" class="p-ele"/>
+<text x="289.0" y="409.0" class="plus" text-anchor="middle">+</text>
+<text x="311.8" y="383.0" class="lbl" text-anchor="start">C20</text>
+</g>
+<g><title>C21 · 100nF · Amp decoupling</title><line x1="343.0" y1="397.0" x2="343.0" y2="361.0" class="ld"/>
+<ellipse cx="343.0" cy="379.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="354.0" y="383.0" class="lbl" text-anchor="start">C21</text>
+</g>
+<g><title>J2 · 2-pin 5.08 · Speaker 4-8 ohm 3-5 W (never to GND)</title><rect x="38.8" y="557.2" width="45.0" height="75.6" class="p-term" rx="3"/>
+<text x="61.3" y="552.2" class="lbl" text-anchor="middle">J2 SPK</text>
+</g>
+<g><title>R21 · 1k · PTT series (ESD / cable)</title><line x1="487.0" y1="595.0" x2="487.0" y2="667.0" class="ld"/>
+<g transform="translate(487.0,631.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="498.0" y="635.0" class="lbl" text-anchor="start">R21</text>
+</g>
+<g><title>R20 · 10k · PTT pull-up</title><line x1="523.0" y1="523.0" x2="523.0" y2="595.0" class="ld"/>
+<g transform="translate(523.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="534.0" y="563.0" class="lbl" text-anchor="start">R20</text>
+</g>
+<g><title>C60 · 100nF · PTT debounce</title><line x1="559.0" y1="595.0" x2="559.0" y2="613.0" class="ld"/>
+<ellipse cx="559.0" cy="604.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="570.0" y="608.0" class="lbl" text-anchor="start">C60</text>
+</g>
+<g><title>R22 · 470R · MIC-LIVE LED resistor</title><line x1="595.0" y1="523.0" x2="595.0" y2="595.0" class="ld"/>
+<g transform="translate(595.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="606.0" y="563.0" class="lbl" text-anchor="start">R22</text>
+</g>
+<g><title>LED1 · Red 5 mm · MIC LIVE (active-low on GPIO2)</title><line x1="595.0" y1="613.0" x2="595.0" y2="631.0" class="ld"/>
+<circle cx="595.0" cy="622.0" r="11.2" class="p-led"/>
+<text x="581.0" y="626.0" class="lbl" text-anchor="end">LED1</text>
+</g>
+<g><title>R23 · 10k · GPIO2 pull-up (strap pin stays HIGH)</title><line x1="631.0" y1="523.0" x2="631.0" y2="595.0" class="ld"/>
+<g transform="translate(631.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="642.0" y="563.0" class="lbl" text-anchor="start">R23</text>
+</g>
+<g><title>R24 · 330R · WS2812 data series</title><line x1="667.0" y1="505.0" x2="667.0" y2="577.0" class="ld"/>
+<g transform="translate(667.0,541.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="678.0" y="545.0" class="lbl" text-anchor="start">R24</text>
+</g>
+<g><title>LED2 · WS2812B breakout · Status pixel (check pin labels on your breakout)</title><rect x="676.9" y="568.9" width="16.2" height="52.2" class="p-hdr" rx="3"/>
+<text x="685.0" y="564.9" class="lbl" text-anchor="middle">LED2</text>
+</g>
+<g><title>D4 · 1N4148 · Drops WS2812 VDD to ~4.3 V so 3.3 V data is valid</title><line x1="703.0" y1="523.0" x2="703.0" y2="595.0" class="ld"/>
+<g transform="translate(703.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-dio"/>
+<rect x="19.3" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="714.0" y="563.0" class="lbl" text-anchor="start">D4</text>
+</g>
+<g><title>C61 · 100nF · WS2812 decoupling</title><line x1="703.0" y1="613.0" x2="703.0" y2="631.0" class="ld"/>
+<ellipse cx="703.0" cy="622.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="714.0" y="626.0" class="lbl" text-anchor="start">C61</text>
+</g>
+<g><title>U4 · MAX485 DIP-8 · RS485 transceiver in DIP-8 socket, notch up</title><rect x="820.9" y="495.1" width="70.2" height="73.8" class="p-dip" rx="3"/>
+<text x="856.0" y="530.0" class="plbl" text-anchor="middle">U4 MAX485</text>
+<path d="M851.0,495.1 a5,5 0 0 0 10,0" class="notch"/>
+</g>
+<g><title>R30 · 2.2k · RO divider top (5 V -&gt; 3.0 V)</title><line x1="811.0" y1="505.0" x2="739.0" y2="505.0" class="ld"/>
+<g transform="translate(775.0,505.0) rotate(180.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="775.0" y="496.0" class="lbl" text-anchor="middle">R30</text>
+</g>
+<g><title>R31 · 3.3k · RO divider bottom</title><line x1="739.0" y1="523.0" x2="739.0" y2="595.0" class="ld"/>
+<g transform="translate(739.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="750.0" y="563.0" class="lbl" text-anchor="start">R31</text>
+</g>
+<g><title>R32 · 10k · DE pull-down: receive mode at boot</title><line x1="793.0" y1="541.0" x2="793.0" y2="595.0" class="ld"/>
+<g transform="translate(793.0,568.0) rotate(90.0)"><rect x="-21.0" y="-4.0" width="42.0" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="804.0" y="572.0" class="lbl" text-anchor="start">R32</text>
+</g>
+<g><title>J6 · 3-pin 5.08 · RS485 BUS IN</title><rect x="1052.2" y="413.2" width="45.0" height="111.6" class="p-term" rx="3"/>
+<text x="1074.7" y="408.2" class="lbl" text-anchor="middle">J6 BUS IN</text>
+</g>
+<g><title>J7 · 3-pin 5.08 · RS485 BUS OUT (parallel to J6)</title><rect x="1052.2" y="557.2" width="45.0" height="111.6" class="p-term" rx="3"/>
+<text x="1074.7" y="552.2" class="lbl" text-anchor="middle">J7 BUS OUT</text>
+</g>
+<g><title>JP1 · 2-pin + jumper · TERM: fit ONLY on the two end units</title><rect x="946.9" y="424.9" width="16.2" height="34.2" class="p-hdr" rx="3"/>
+<text x="955.0" y="420.9" class="lbl" text-anchor="middle">JP1 TERM</text>
+</g>
+<g><title>R33 · 120R · Termination</title><line x1="973.0" y1="451.0" x2="973.0" y2="469.0" class="ld"/>
+<circle cx="973.0" cy="451.0" r="5.5" class="p-res"/>
+<text x="964.0" y="455.0" class="lbl" text-anchor="end">R33</text>
+</g>
+<g><title>R34 · 560R · Fail-safe bias A -&gt; 5V (master only)</title><line x1="937.0" y1="433.0" x2="937.0" y2="415.0" class="ld"/>
+<circle cx="937.0" cy="433.0" r="5.5" class="p-res"/>
+<text x="928.0" y="437.0" class="lbl" text-anchor="end">R34</text>
+</g>
+<g><title>JP2A · 2-pin + jumper · BIAS A: fit ONLY on the master</title><rect x="946.9" y="406.9" width="34.2" height="16.2" class="p-hdr" rx="3"/>
+<text x="964.0" y="402.9" class="lbl" text-anchor="middle">JP2A</text>
+</g>
+<g><title>R35 · 560R · Fail-safe bias B -&gt; GND (master only)</title><line x1="937.0" y1="469.0" x2="937.0" y2="487.0" class="ld"/>
+<circle cx="937.0" cy="469.0" r="5.5" class="p-res"/>
+<text x="928.0" y="473.0" class="lbl" text-anchor="end">R35</text>
+</g>
+<g><title>JP2B · 2-pin + jumper · BIAS B: fit ONLY on the master</title><rect x="946.9" y="478.9" width="34.2" height="16.2" class="p-hdr" rx="3"/>
+<text x="964.0" y="474.9" class="lbl" text-anchor="middle">JP2B</text>
+</g>
+<g><title>R36 · 100R 1/2W · Bus G to local GND (limits ground-loop current)</title><line x1="991.0" y1="505.0" x2="991.0" y2="577.0" class="ld"/>
+<g transform="translate(991.0,541.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="1002.0" y="545.0" class="lbl" text-anchor="start">R36</text>
+</g>
+</g>
+<circle cx="73.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="109.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="145.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="163.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="235.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="271.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="271.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="343.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="343.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="289.0" r="3.6" class="pad"/>
+<circle cx="325.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="325.0" cy="289.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="163.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="181.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="163.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="181.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="649.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="649.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="739.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="667.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="937.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="1009.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="1027.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="1027.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="181.0" r="3.6" class="pad"/>
+<circle cx="1009.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="991.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="973.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="991.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="721.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="793.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="811.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="811.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="865.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="865.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="811.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="739.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="703.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="703.0" cy="235.0" r="3.6" class="pad"/>
+<circle cx="145.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="163.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="199.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="217.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="235.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="253.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="217.0" cy="397.0" r="3.6" class="pad"/>
+<circle cx="217.0" cy="325.0" r="3.6" class="pad"/>
+<circle cx="289.0" cy="397.0" r="3.6" class="pad"/>
+<circle cx="289.0" cy="361.0" r="3.6" class="pad"/>
+<circle cx="343.0" cy="397.0" r="3.6" class="pad"/>
+<circle cx="343.0" cy="361.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="487.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="487.0" cy="667.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="559.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="559.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="595.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="595.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="595.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="595.0" cy="631.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="667.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="667.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="685.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="685.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="685.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="703.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="703.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="703.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="703.0" cy="631.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="541.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="559.0" r="3.6" class="pad"/>
+<circle cx="883.0" cy="559.0" r="3.6" class="pad"/>
+<circle cx="883.0" cy="541.0" r="3.6" class="pad"/>
+<circle cx="883.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="883.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="811.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="739.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="739.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="739.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="793.0" cy="541.0" r="3.6" class="pad"/>
+<circle cx="793.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="469.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="649.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="451.0" r="3.6" class="pad"/>
+<circle cx="973.0" cy="451.0" r="3.6" class="pad"/>
+<circle cx="973.0" cy="469.0" r="3.6" class="pad"/>
+<circle cx="937.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="937.0" cy="415.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="415.0" r="3.6" class="pad"/>
+<circle cx="973.0" cy="415.0" r="3.6" class="pad"/>
+<circle cx="937.0" cy="469.0" r="3.6" class="pad"/>
+<circle cx="937.0" cy="487.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="487.0" r="3.6" class="pad"/>
+<circle cx="973.0" cy="487.0" r="3.6" class="pad"/>
+<circle cx="991.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="991.0" cy="577.0" r="3.6" class="pad"/>
+<g class="wires">
+<g class="w" id="w0" data-i="0"><title>W1 12V to buck IN+</title><path d="M253.0,109.0 Q218.8,172.0 163.0,217.0" class="wo"/><path d="M253.0,109.0 Q218.8,172.0 163.0,217.0" class="wi" stroke="#f08a24"/><circle cx="253.0" cy="109.0" r="3.4" fill="#f08a24"/><circle cx="163.0" cy="217.0" r="3.4" fill="#f08a24"/></g>
+<g class="w" id="w1" data-i="1"><title>W2 GND to buck IN-</title><path d="M127.0,145.0 Q130.6,220.6 163.0,289.0" class="wo"/><path d="M127.0,145.0 Q130.6,220.6 163.0,289.0" class="wi" stroke="#1d1d1f"/><circle cx="127.0" cy="145.0" r="3.4" fill="#1d1d1f"/><circle cx="163.0" cy="289.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w2" data-i="2"><title>W3 5V to D3 (C3 supply)</title><path d="M415.0,217.0 Q573.4,119.8 757.0,91.0" class="wo"/><path d="M415.0,217.0 Q573.4,119.8 757.0,91.0" class="wi" stroke="#d92626"/><circle cx="415.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="757.0" cy="91.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w3" data-i="3"><title>W4 GND STAR to C3 GND bus</title><path d="M379.0,289.0 Q550.0,229.6 685.0,109.0" class="wo"/><path d="M379.0,289.0 Q550.0,229.6 685.0,109.0" class="wi" stroke="#1d1d1f"/><circle cx="379.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="685.0" cy="109.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w4" data-i="4"><title>W5 12V to mic filter R1</title><path d="M361.0,109.0 Q636.4,35.2 919.0,73.0" class="wo"/><path d="M361.0,109.0 Q636.4,35.2 919.0,73.0" class="wi" stroke="#f08a24"/><circle cx="361.0" cy="109.0" r="3.4" fill="#f08a24"/><circle cx="919.0" cy="73.0" r="3.4" fill="#f08a24"/></g>
+<g class="w" id="w5" data-i="5"><title>W6 C53 GND</title><path d="M703.0,235.0 Q724.6,173.8 721.0,109.0" class="wo"/><path d="M703.0,235.0 Q724.6,173.8 721.0,109.0" class="wi" stroke="#1d1d1f"/><circle cx="703.0" cy="235.0" r="3.4" fill="#1d1d1f"/><circle cx="721.0" cy="109.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w6" data-i="6"><title>W7 5V to amp VIN</title><path d="M379.0,217.0 Q388.0,308.8 361.0,397.0" class="wo"/><path d="M379.0,217.0 Q388.0,308.8 361.0,397.0" class="wi" stroke="#d92626"/><circle cx="379.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="361.0" cy="397.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w7" data-i="7"><title>W8 GND STAR to amp</title><path d="M361.0,289.0 Q353.8,325.0 361.0,361.0" class="wo"/><path d="M361.0,289.0 Q353.8,325.0 361.0,361.0" class="wi" stroke="#1d1d1f"/><circle cx="361.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="361.0" cy="361.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w8" data-i="8"><title>W9 I2S BCLK  (GPIO5)</title><path d="M487.0,91.0 Q357.4,285.4 163.0,415.0" class="wo"/><path d="M487.0,91.0 Q357.4,285.4 163.0,415.0" class="wi" stroke="#169b4b"/><circle cx="487.0" cy="91.0" r="3.4" fill="#169b4b"/><circle cx="163.0" cy="415.0" r="3.4" fill="#169b4b"/></g>
+<g class="w" id="w9" data-i="9"><title>W10 I2S LRC  (GPIO6)</title><path d="M487.0,109.0 Q285.4,227.8 145.0,415.0" class="wo"/><path d="M487.0,109.0 Q285.4,227.8 145.0,415.0" class="wi" stroke="#2563eb"/><circle cx="487.0" cy="109.0" r="3.4" fill="#2563eb"/><circle cx="145.0" cy="415.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w10" data-i="10"><title>W11 I2S DIN  (GPIO7)</title><path d="M487.0,127.0 Q362.8,301.6 181.0,415.0" class="wo"/><path d="M487.0,127.0 Q362.8,301.6 181.0,415.0" class="wi" stroke="#7c3aed"/><circle cx="487.0" cy="127.0" r="3.4" fill="#7c3aed"/><circle cx="181.0" cy="415.0" r="3.4" fill="#7c3aed"/></g>
+<g class="w" id="w11" data-i="11"><title>W12 AMP SD  (GPIO10)</title><path d="M487.0,181.0 Q328.6,271.0 217.0,415.0" class="wo"/><path d="M487.0,181.0 Q328.6,271.0 217.0,415.0" class="wi" stroke="#f4f4f2"/><circle cx="487.0" cy="181.0" r="3.4" fill="#f4f4f2" stroke="#555" /><circle cx="217.0" cy="415.0" r="3.4" fill="#f4f4f2" stroke="#555" /></g>
+<g class="w" id="w12" data-i="12"><title>W13 Speaker +</title><path d="M163.0,562.6 Q119.4,578.8 73.0,577.0" class="wo"/><path d="M163.0,562.6 Q119.4,578.8 73.0,577.0" class="wi" stroke="#b4232a"/><circle cx="163.0" cy="562.6" r="3.4" fill="#b4232a"/><circle cx="73.0" cy="577.0" r="3.4" fill="#b4232a"/></g>
+<g class="w" id="w13" data-i="13"><title>W14 Speaker -</title><path d="M235.0,562.6 Q149.0,571.6 73.0,613.0" class="wo"/><path d="M235.0,562.6 Q149.0,571.6 73.0,613.0" class="wi" stroke="#b4232a"/><circle cx="235.0" cy="562.6" r="3.4" fill="#b4232a"/><circle cx="73.0" cy="613.0" r="3.4" fill="#b4232a"/></g>
+<g class="w" id="w14" data-i="14"><title>W15 3V3 to UI pull-ups</title><path d="M703.0,127.0 Q670.6,339.4 559.0,523.0" class="wo"/><path d="M703.0,127.0 Q670.6,339.4 559.0,523.0" class="wi" stroke="#8a5a2b"/><circle cx="703.0" cy="127.0" r="3.4" fill="#8a5a2b"/><circle cx="559.0" cy="523.0" r="3.4" fill="#8a5a2b"/></g>
+<g class="w" id="w15" data-i="15"><title>W16 5V to D4 (WS2812)</title><path d="M397.0,217.0 Q512.2,389.8 685.0,505.0" class="wo"/><path d="M397.0,217.0 Q512.2,389.8 685.0,505.0" class="wi" stroke="#d92626"/><circle cx="397.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="685.0" cy="505.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w16" data-i="16"><title>W17 GND STAR to UI</title><path d="M397.0,289.0 Q524.8,460.0 577.0,667.0" class="wo"/><path d="M397.0,289.0 Q524.8,460.0 577.0,667.0" class="wi" stroke="#1d1d1f"/><circle cx="397.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="577.0" cy="667.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w17" data-i="17"><title>W18 PTT  (GPIO3)</title><path d="M631.0,163.0 Q542.8,370.0 541.0,595.0" class="wo"/><path d="M631.0,163.0 Q542.8,370.0 541.0,595.0" class="wi" stroke="#e8b500"/><circle cx="631.0" cy="163.0" r="3.4" fill="#e8b500"/><circle cx="541.0" cy="595.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w18" data-i="18"><title>W19 PTT from MIC box (J5 pin 4)</title><path d="M1045.0,181.0 Q818.2,497.8 487.0,703.0" class="wo"/><path d="M1045.0,181.0 Q818.2,497.8 487.0,703.0" class="wi" stroke="#e8b500"/><circle cx="1045.0" cy="181.0" r="3.4" fill="#e8b500"/><circle cx="487.0" cy="703.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w19" data-i="19"><title>W20 MIC-LIVE LED  (GPIO2)</title><path d="M631.0,181.0 Q577.0,404.2 613.0,631.0" class="wo"/><path d="M631.0,181.0 Q577.0,404.2 613.0,631.0" class="wi" stroke="#7c3aed"/><circle cx="631.0" cy="181.0" r="3.4" fill="#7c3aed"/><circle cx="613.0" cy="631.0" r="3.4" fill="#7c3aed"/></g>
+<g class="w" id="w20" data-i="20"><title>W21 Status pixel  (GPIO4)</title><path d="M631.0,145.0 Q676.0,323.2 649.0,505.0" class="wo"/><path d="M631.0,145.0 Q676.0,323.2 649.0,505.0" class="wi" stroke="#2563eb"/><circle cx="631.0" cy="145.0" r="3.4" fill="#2563eb"/><circle cx="649.0" cy="505.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w21" data-i="21"><title>W22 RS485 RX  (GPIO20)</title><path d="M487.0,199.0 Q573.4,375.4 721.0,505.0" class="wo"/><path d="M487.0,199.0 Q573.4,375.4 721.0,505.0" class="wi" stroke="#8c939c"/><circle cx="487.0" cy="199.0" r="3.4" fill="#8c939c"/><circle cx="721.0" cy="505.0" r="3.4" fill="#8c939c"/></g>
+<g class="w" id="w22" data-i="22"><title>W23 RS485 TX -&gt; DI  (GPIO21)</title><path d="M487.0,217.0 Q694.0,362.8 829.0,577.0" class="wo"/><path d="M487.0,217.0 Q694.0,362.8 829.0,577.0" class="wi" stroke="#e8b500"/><circle cx="487.0" cy="217.0" r="3.4" fill="#e8b500"/><circle cx="829.0" cy="577.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w23" data-i="23"><title>W24 RS485 DE//RE  (GPIO1)</title><path d="M631.0,199.0 Q686.8,388.0 811.0,541.0" class="wo"/><path d="M631.0,199.0 Q686.8,388.0 811.0,541.0" class="wi" stroke="#169b4b"/><circle cx="631.0" cy="199.0" r="3.4" fill="#169b4b"/><circle cx="811.0" cy="541.0" r="3.4" fill="#169b4b"/></g>
+<g class="w" id="w24" data-i="24"><title>W25 5V to MAX485 VCC</title><path d="M343.0,217.0 Q650.8,305.2 901.0,505.0" class="wo"/><path d="M343.0,217.0 Q650.8,305.2 901.0,505.0" class="wi" stroke="#d92626"/><circle cx="343.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="901.0" cy="505.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w25" data-i="25"><title>W26 5V to bias jumper</title><path d="M901.0,487.0 Q953.2,460.0 991.0,415.0" class="wo"/><path d="M901.0,487.0 Q953.2,460.0 991.0,415.0" class="wi" stroke="#d92626"/><circle cx="901.0" cy="487.0" r="3.4" fill="#d92626"/><circle cx="991.0" cy="415.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w26" data-i="26"><title>W27 GND STAR to RS485</title><path d="M415.0,289.0 Q629.2,424.0 775.0,631.0" class="wo"/><path d="M415.0,289.0 Q629.2,424.0 775.0,631.0" class="wi" stroke="#1d1d1f"/><circle cx="415.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="775.0" cy="631.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w27" data-i="27"><title>W28 Bus A (U4 pin 6)</title><path d="M901.0,541.0 Q920.8,488.8 919.0,433.0" class="wo"/><path d="M901.0,541.0 Q920.8,488.8 919.0,433.0" class="wi" stroke="#e8b500"/><circle cx="901.0" cy="541.0" r="3.4" fill="#e8b500"/><circle cx="919.0" cy="433.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w28" data-i="28"><title>W29 Bus B (U4 pin 7)</title><path d="M901.0,523.0 Q904.6,494.2 919.0,469.0" class="wo"/><path d="M901.0,523.0 Q904.6,494.2 919.0,469.0" class="wi" stroke="#2563eb"/><circle cx="901.0" cy="523.0" r="3.4" fill="#2563eb"/><circle cx="919.0" cy="469.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w29" data-i="29"><title>W30 J7 A to J6 A</title><path d="M1063.0,577.0 Q1059.4,501.4 1027.0,433.0" class="wo"/><path d="M1063.0,577.0 Q1059.4,501.4 1027.0,433.0" class="wi" stroke="#e8b500"/><circle cx="1063.0" cy="577.0" r="3.4" fill="#e8b500"/><circle cx="1027.0" cy="433.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w30" data-i="30"><title>W31 J7 B to J6 B</title><path d="M1063.0,613.0 Q1030.6,544.6 1027.0,469.0" class="wo"/><path d="M1063.0,613.0 Q1030.6,544.6 1027.0,469.0" class="wi" stroke="#2563eb"/><circle cx="1063.0" cy="613.0" r="3.4" fill="#2563eb"/><circle cx="1027.0" cy="469.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w31" data-i="31"><title>W32 J7 G to J6 G</title><path d="M1063.0,649.0 Q1059.4,573.4 1027.0,505.0" class="wo"/><path d="M1063.0,649.0 Q1059.4,573.4 1027.0,505.0" class="wi" stroke="#8c939c"/><circle cx="1063.0" cy="649.0" r="3.4" fill="#8c939c"/><circle cx="1027.0" cy="505.0" r="3.4" fill="#8c939c"/></g>
+</g>
+</svg></div><div id="fb" class="hidden"><svg viewBox="0 0 1136 776" role="img" aria-label="Zero PCB layout, solder side (mirrored)" class="brd mir">
+<defs><pattern id="h1" x="46" y="46" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9.0" cy="9.0" r="4.2" fill="#c98f4a"/><circle cx="9.0" cy="9.0" r="1.7" fill="#3a2a17"/></pattern></defs>
+<rect x="38" y="38" width="1060" height="700" rx="6" class="board"/>
+<rect x="46" y="46" width="1044" height="684" fill="url(#h1)"/>
+<text x="1081.0" y="32.0" class="ax" text-anchor="middle">1</text>
+<text x="991.0" y="32.0" class="ax" text-anchor="middle">6</text>
+<text x="901.0" y="32.0" class="ax" text-anchor="middle">11</text>
+<text x="811.0" y="32.0" class="ax" text-anchor="middle">16</text>
+<text x="721.0" y="32.0" class="ax" text-anchor="middle">21</text>
+<text x="631.0" y="32.0" class="ax" text-anchor="middle">26</text>
+<text x="541.0" y="32.0" class="ax" text-anchor="middle">31</text>
+<text x="451.0" y="32.0" class="ax" text-anchor="middle">36</text>
+<text x="361.0" y="32.0" class="ax" text-anchor="middle">41</text>
+<text x="271.0" y="32.0" class="ax" text-anchor="middle">46</text>
+<text x="181.0" y="32.0" class="ax" text-anchor="middle">51</text>
+<text x="91.0" y="32.0" class="ax" text-anchor="middle">56</text>
+<text x="55.0" y="32.0" class="ax" text-anchor="middle">58</text>
+<text x="30.0" y="59.0" class="ax" text-anchor="middle">1</text>
+<text x="30.0" y="149.0" class="ax" text-anchor="middle">6</text>
+<text x="30.0" y="239.0" class="ax" text-anchor="middle">11</text>
+<text x="30.0" y="329.0" class="ax" text-anchor="middle">16</text>
+<text x="30.0" y="419.0" class="ax" text-anchor="middle">21</text>
+<text x="30.0" y="509.0" class="ax" text-anchor="middle">26</text>
+<text x="30.0" y="599.0" class="ax" text-anchor="middle">31</text>
+<text x="30.0" y="689.0" class="ax" text-anchor="middle">36</text>
+<text x="30.0" y="725.0" class="ax" text-anchor="middle">38</text>
+<text x="1081.0" y="764.0" class="ax" text-anchor="end">(1,1) corner: mark it on both sides</text>
+<rect x="695.8" y="47.8" width="392.4" height="266.4" class="zone"/>
+<text x="701.8" y="309.2" class="zl" text-anchor="start">POWER</text>
+<rect x="695.8" y="317.8" width="392.4" height="410.4" class="zone"/>
+<text x="701.8" y="723.2" class="zl" text-anchor="start">AMP</text>
+<rect x="494.2" y="47.8" width="180.0" height="212.4" class="zone"/>
+<text x="500.2" y="255.2" class="zl" text-anchor="start">ESP32-C3</text>
+<rect x="47.8" y="47.8" width="442.8" height="212.4" class="zone"/>
+<text x="53.8" y="255.2" class="zl" text-anchor="start">MIC · quiet zone</text>
+<rect x="415.0" y="494.2" width="259.2" height="234.0" class="zone"/>
+<text x="421.0" y="723.2" class="zl" text-anchor="start">UI</text>
+<rect x="47.8" y="404.2" width="363.6" height="324.0" class="zone"/>
+<text x="53.8" y="723.2" class="zl" text-anchor="start">RS485</text>
+<polyline points="1063.0,109.0 1027.0,109.0" class="br bb" data-net="12V_IN"><title>12V_IN bridge</title></polyline>
+<polyline points="991.0,109.0 973.0,109.0" class="br bb" data-net="PTC_OUT"><title>PTC_OUT bridge</title></polyline>
+<polyline points="901.0,109.0 757.0,109.0" class="br bb" data-net="12V_P"><title>12V_P bridge</title></polyline>
+<polyline points="1063.0,145.0 757.0,145.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="955.0,217.0 973.0,217.0" class="br bb" data-net="12V_P"><title>12V_P bridge</title></polyline>
+<polyline points="955.0,289.0 973.0,289.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="811.0,217.0 721.0,217.0" class="br bb" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="811.0,289.0 721.0,289.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="631.0,91.0 649.0,91.0" class="br bb" data-net="I2S_BCLK"><title>I2S_BCLK bridge</title></polyline>
+<polyline points="631.0,109.0 649.0,109.0" class="br bb" data-net="I2S_LRC"><title>I2S_LRC bridge</title></polyline>
+<polyline points="631.0,127.0 649.0,127.0" class="br bb" data-net="I2S_DIN"><title>I2S_DIN bridge</title></polyline>
+<polyline points="631.0,181.0 649.0,181.0" class="br bb" data-net="AMP_SD"><title>AMP_SD bridge</title></polyline>
+<polyline points="631.0,199.0 649.0,199.0" class="br bb" data-net="RX_3V"><title>RX_3V bridge</title></polyline>
+<polyline points="631.0,217.0 649.0,217.0" class="br bb" data-net="DI"><title>DI bridge</title></polyline>
+<polyline points="523.0,145.0 505.0,145.0" class="br bb" data-net="GPIO4"><title>GPIO4 bridge</title></polyline>
+<polyline points="523.0,163.0 505.0,163.0" class="br bb" data-net="N_PTT"><title>N_PTT bridge</title></polyline>
+<polyline points="523.0,181.0 505.0,181.0" class="br bb" data-net="LED_K"><title>LED_K bridge</title></polyline>
+<polyline points="523.0,199.0 505.0,199.0" class="br bb" data-net="DE"><title>DE bridge</title></polyline>
+<polyline points="523.0,91.0 469.0,91.0" class="br bb" data-net="5V_C3"><title>5V_C3 bridge</title></polyline>
+<polyline points="523.0,109.0 73.0,109.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="523.0,127.0 415.0,127.0" class="br bb" data-net="3V3"><title>3V3 bridge</title></polyline>
+<polyline points="523.0,217.0 397.0,217.0 397.0,199.0" class="br bb" data-net="MIC_ADC"><title>MIC_ADC bridge</title></polyline>
+<polyline points="397.0,91.0 379.0,91.0" class="br bb" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="217.0,73.0 199.0,73.0" class="br bb" data-net="12V_P"><title>12V_P bridge</title></polyline>
+<polyline points="127.0,73.0 73.0,73.0" class="br bb" data-net="MIC12"><title>MIC12 bridge</title></polyline>
+<polyline points="109.0,91.0 109.0,109.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="73.0,181.0 91.0,181.0" class="br bb" data-net="PTT_EXT"><title>PTT_EXT bridge</title></polyline>
+<polyline points="127.0,145.0 73.0,145.0" class="br bb" data-net="AUDIO"><title>AUDIO bridge</title></polyline>
+<polyline points="163.0,145.0 163.0,109.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="145.0,145.0 145.0,199.0" class="br bb" data-net="WIPER"><title>WIPER bridge</title></polyline>
+<polyline points="325.0,199.0 181.0,199.0" class="br bb" data-net="BIAS"><title>BIAS bridge</title></polyline>
+<polyline points="343.0,127.0 307.0,127.0" class="br bb" data-net="VB"><title>VB bridge</title></polyline>
+<polyline points="271.0,127.0 271.0,109.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="991.0,433.0 991.0,415.0" class="br bb" data-net="I2S_LRC"><title>I2S_LRC bridge</title></polyline>
+<polyline points="973.0,433.0 973.0,415.0" class="br bb" data-net="I2S_BCLK"><title>I2S_BCLK bridge</title></polyline>
+<polyline points="955.0,433.0 955.0,415.0" class="br bb" data-net="I2S_DIN"><title>I2S_DIN bridge</title></polyline>
+<polyline points="919.0,433.0 919.0,397.0" class="br bb" data-net="AMP_SD"><title>AMP_SD bridge</title></polyline>
+<polyline points="901.0,433.0 901.0,325.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="919.0,325.0 901.0,325.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="901.0,361.0 775.0,361.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="883.0,433.0 883.0,397.0 775.0,397.0" class="br bb" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="649.0,667.0 649.0,703.0" class="br bb" data-net="PTT_EXT"><title>PTT_EXT bridge</title></polyline>
+<polyline points="649.0,595.0 577.0,595.0" class="br bb" data-net="N_PTT"><title>N_PTT bridge</title></polyline>
+<polyline points="577.0,613.0 577.0,667.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="613.0,523.0 505.0,523.0" class="br bb" data-net="3V3"><title>3V3 bridge</title></polyline>
+<polyline points="541.0,595.0 541.0,613.0" class="br bb" data-net="LED_A"><title>LED_A bridge</title></polyline>
+<polyline points="505.0,595.0 505.0,631.0 541.0,631.0" class="br bb" data-net="LED_K"><title>LED_K bridge</title></polyline>
+<polyline points="487.0,505.0 469.0,505.0" class="br bb" data-net="GPIO4"><title>GPIO4 bridge</title></polyline>
+<polyline points="469.0,577.0 451.0,577.0" class="br bb" data-net="PIX_DIN"><title>PIX_DIN bridge</title></polyline>
+<polyline points="451.0,613.0 451.0,667.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="451.0,505.0 451.0,523.0 433.0,523.0" class="br bb" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="433.0,595.0 451.0,595.0" class="br bb" data-net="PIX_VDD"><title>PIX_VDD bridge</title></polyline>
+<polyline points="433.0,595.0 433.0,613.0" class="br bb" data-net="PIX_VDD"><title>PIX_VDD bridge</title></polyline>
+<polyline points="433.0,631.0 433.0,667.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="613.0,667.0 433.0,667.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="325.0,505.0 307.0,505.0" class="br bb" data-net="RO_5V"><title>RO_5V bridge</title></polyline>
+<polyline points="415.0,505.0 397.0,505.0 397.0,523.0" class="br bb" data-net="RX_3V"><title>RX_3V bridge</title></polyline>
+<polyline points="397.0,595.0 397.0,631.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="307.0,523.0 307.0,541.0 343.0,541.0" class="br bb" data-net="DE"><title>DE bridge</title></polyline>
+<polyline points="343.0,595.0 343.0,631.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="307.0,559.0 307.0,577.0" class="br bb" data-net="DI"><title>DI bridge</title></polyline>
+<polyline points="253.0,559.0 253.0,631.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="397.0,631.0 145.0,631.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="253.0,505.0 235.0,505.0 235.0,487.0" class="br bb" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="253.0,523.0 235.0,523.0" class="br bb" data-net="B"><title>B bridge</title></polyline>
+<polyline points="253.0,541.0 235.0,541.0" class="br bb" data-net="A"><title>A bridge</title></polyline>
+<polyline points="217.0,433.0 73.0,433.0" class="br bb" data-net="A"><title>A bridge</title></polyline>
+<polyline points="217.0,469.0 73.0,469.0" class="br bb" data-net="B"><title>B bridge</title></polyline>
+<polyline points="145.0,505.0 73.0,505.0" class="br bb" data-net="BUS_G"><title>BUS_G bridge</title></polyline>
+<polyline points="181.0,451.0 163.0,451.0" class="br bb" data-net="JP1_2"><title>JP1_2 bridge</title></polyline>
+<polyline points="199.0,415.0 181.0,415.0" class="br bb" data-net="JP2A"><title>JP2A bridge</title></polyline>
+<polyline points="163.0,415.0 145.0,415.0" class="br bb" data-net="5V"><title>5V bridge</title></polyline>
+<polyline points="199.0,487.0 181.0,487.0" class="br bb" data-net="JP2B"><title>JP2B bridge</title></polyline>
+<polyline points="163.0,487.0 163.0,631.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<polyline points="145.0,577.0 145.0,631.0" class="br bb" data-net="GND"><title>GND bridge</title></polyline>
+<line x1="253.0" y1="505.0" x2="253.0" y2="559.0" class="botpart"><title>C40 100nF: Decoupling, solder side, straight across U4 pin 8 and pin 5</title></line>
+<text x="231.0" y="536.0" class="lbl" text-anchor="middle">C40</text>
+<g class="parts">
+<g><title>J1 · 2-pin 5.08 · 12 V DC input</title><rect x="1052.2" y="89.2" width="45.0" height="75.6" class="p-term" rx="3"/>
+<text x="1074.7" y="84.2" class="lbl" text-anchor="middle">J1 12V IN</text>
+</g>
+<g><title>F1 · PTC 1 A · Resettable fuse (or 1 A fuse)</title><line x1="1027.0" y1="109.0" x2="991.0" y2="109.0" class="ld"/>
+<g transform="translate(1009.0,109.0) rotate(180.0)"><rect x="-6.5" y="-6.5" width="13.0" height="13" rx="3.5" class="p-ptc"/>
+</g>
+<text x="1009.0" y="100.0" class="lbl" text-anchor="middle">F1</text>
+</g>
+<g><title>D1 · 1N5822 · Reverse-polarity Schottky 3 A (THT for SS34)</title><line x1="973.0" y1="109.0" x2="901.0" y2="109.0" class="ld"/>
+<g transform="translate(937.0,109.0) rotate(180.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-dio"/>
+<rect x="19.3" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="937.0" y="100.0" class="lbl" text-anchor="middle">D1</text>
+</g>
+<g><title>C10 · 470µF 25V · Input bulk</title><line x1="865.0" y1="109.0" x2="865.0" y2="145.0" class="ld"/>
+<circle cx="865.0" cy="127.0" r="17.1" class="p-ele"/>
+<text x="865.0" y="103.0" class="plus" text-anchor="middle">+</text>
+<text x="885.1" y="131.0" class="lbl" text-anchor="start">C10</text>
+</g>
+<g><title>C11 · 100nF · Input decoupling</title><line x1="829.0" y1="109.0" x2="829.0" y2="145.0" class="ld"/>
+<ellipse cx="829.0" cy="127.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="840.0" y="131.0" class="lbl" text-anchor="start">C11</text>
+</g>
+<g><title>D2 · P6KE15A · TVS 15 V (THT for SMBJ15A), band to +12V</title><line x1="793.0" y1="145.0" x2="793.0" y2="109.0" class="ld"/>
+<g transform="translate(793.0,127.0) rotate(-90.0)"><rect x="-12.0" y="-4.0" width="24.0" height="8" rx="3.5" class="p-dio"/>
+<rect x="7.0" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="804.0" y="131.0" class="lbl" text-anchor="start">D2</text>
+</g>
+<g><title>U1 · MP1584EN buck · Buck 12 V -&gt; 5.10 V (set before load!)</title><rect x="802.0" y="200.8" width="162.0" height="104.4" class="p-mod" rx="3"/>
+<text x="883.0" y="251.0" class="plbl" text-anchor="middle">U1 BUCK MP1584</text>
+<text x="883.0" y="265.0" class="tiny" text-anchor="middle">set 5.10 V first</text>
+</g>
+<g><title>U2 · ESP32-C3 SuperMini · MCU on 2 x 8 female headers, USB-C to board top edge</title><rect x="512.2" y="71.2" width="129.6" height="165.6" class="p-c3" rx="3"/>
+<rect x="551.8" y="49.6" width="50.4" height="28.8" class="usb" rx="2"/>
+<text x="577.0" y="69.3" class="tiny" text-anchor="middle">USB-C</text>
+<text x="577.0" y="152.0" class="plbl" text-anchor="middle">U2 ESP32-C3</text>
+<text x="577.0" y="166.0" class="tiny" text-anchor="middle">SuperMini</text>
+</g>
+<g><title>C30 · 100µF 10V · C3 5 V bulk</title><line x1="487.0" y1="91.0" x2="487.0" y2="109.0" class="ld"/>
+<circle cx="487.0" cy="100.0" r="10.8" class="p-ele"/>
+<text x="487.0" y="85.0" class="plus" text-anchor="middle">+</text>
+<text x="500.8" y="104.0" class="lbl" text-anchor="start">C30</text>
+</g>
+<g><title>D3 · 1N5819 · Blocks USB VBUS &lt;-&gt; 5 V rail (THT for SS14)</title><line x1="397.0" y1="91.0" x2="469.0" y2="91.0" class="ld"/>
+<g transform="translate(433.0,91.0) rotate(0.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-dio"/>
+<rect x="19.3" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="433.0" y="82.0" class="lbl" text-anchor="middle">D3</text>
+</g>
+<g><title>R1 · 100R · Mic 12 V supply filter</title><line x1="199.0" y1="73.0" x2="127.0" y2="73.0" class="ld"/>
+<g transform="translate(163.0,73.0) rotate(180.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="163.0" y="64.0" class="lbl" text-anchor="middle">R1</text>
+</g>
+<g><title>C50 · 220µF 25V · Mic 12 V filter cap</title><line x1="109.0" y1="73.0" x2="109.0" y2="91.0" class="ld"/>
+<circle cx="109.0" cy="82.0" r="13.5" class="p-ele"/>
+<text x="109.0" y="67.0" class="plus" text-anchor="middle">+</text>
+<text x="125.5" y="86.0" class="lbl" text-anchor="start">C50</text>
+</g>
+<g><title>J5 · 4-pin 5.08 · MIC + PTT box cable: 1 +12V, 2 GND (shield), 3 AUDIO, 4 PTT</title><rect x="38.8" y="53.2" width="45.0" height="147.6" class="p-term" rx="3"/>
+<text x="61.3" y="48.2" class="lbl" text-anchor="middle">J5 MIC BOX</text>
+</g>
+<g><title>VR1 · 10k trimmer · Mic level (set: 0.25-0.3 V AC at GPIO0)</title><rect x="118.0" y="133.3" width="54.0" height="23.4" class="p-pot" rx="3"/>
+<circle cx="145.0" cy="145.0" r="5" class="knob"/>
+<text x="145.0" y="127.0" class="lbl" text-anchor="middle">VR1</text>
+</g>
+<g><title>C1 · 100nF · Mic coupling, X7R/film &gt;=16 V (94 Hz HPF)</title><line x1="145.0" y1="199.0" x2="181.0" y2="199.0" class="ld"/>
+<ellipse cx="163.0" cy="199.0" rx="6" ry="4.5" class="p-cer"/>
+<text x="163.0" y="190.0" class="lbl" text-anchor="middle">C1</text>
+</g>
+<g><title>R2 · 100R · Bias supply filter</title><line x1="415.0" y1="127.0" x2="343.0" y2="127.0" class="ld"/>
+<g transform="translate(379.0,127.0) rotate(180.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="379.0" y="118.0" class="lbl" text-anchor="middle">R2</text>
+</g>
+<g><title>C52 · 47µF · Bias supply filter cap</title><line x1="325.0" y1="127.0" x2="325.0" y2="109.0" class="ld"/>
+<circle cx="325.0" cy="118.0" r="9.0" class="p-ele"/>
+<text x="325.0" y="139.0" class="plus" text-anchor="middle">+</text>
+<text x="337.0" y="122.0" class="lbl" text-anchor="start">C52</text>
+</g>
+<g><title>R3 · 47k · Bias divider top</title><line x1="307.0" y1="127.0" x2="307.0" y2="199.0" class="ld"/>
+<g transform="translate(307.0,163.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="318.0" y="167.0" class="lbl" text-anchor="start">R3</text>
+</g>
+<g><title>R4 · 27k · Bias divider bottom (~1.2 V)</title><line x1="271.0" y1="199.0" x2="271.0" y2="127.0" class="ld"/>
+<g transform="translate(271.0,163.0) rotate(-90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="282.0" y="167.0" class="lbl" text-anchor="start">R4</text>
+</g>
+<g><title>R5 · 4.7k · ADC series / pin protection</title><line x1="325.0" y1="199.0" x2="397.0" y2="199.0" class="ld"/>
+<g transform="translate(361.0,199.0) rotate(0.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="361.0" y="190.0" class="lbl" text-anchor="middle">R5</text>
+</g>
+<g><title>C53 · 4.7nF · Anti-alias (7.2 kHz) at GPIO0</title><line x1="433.0" y1="217.0" x2="433.0" y2="235.0" class="ld"/>
+<ellipse cx="433.0" cy="226.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="444.0" y="230.0" class="lbl" text-anchor="start">C53</text>
+</g>
+<g><title>U3 · MAX98357A breakout · I2S amp on 7-pin female header; GAIN open = 9 dB</title><rect x="865.0" y="422.2" width="144.0" height="153.0" class="p-amp" rx="3"/>
+<text x="937.0" y="496.7" class="plbl" text-anchor="middle">U3 MAX98357A</text>
+<text x="937.0" y="510.7" class="tiny" text-anchor="middle">GAIN open</text>
+</g>
+<g><title>R10 · 10k · SD pull-down: amp OFF during boot (no pop)</title><line x1="919.0" y1="397.0" x2="919.0" y2="325.0" class="ld"/>
+<g transform="translate(919.0,361.0) rotate(-90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="930.0" y="365.0" class="lbl" text-anchor="start">R10</text>
+</g>
+<g><title>C20 · 1000µF 10V · Amp bulk, at VIN</title><line x1="847.0" y1="397.0" x2="847.0" y2="361.0" class="ld"/>
+<circle cx="847.0" cy="379.0" r="19.8" class="p-ele"/>
+<text x="847.0" y="409.0" class="plus" text-anchor="middle">+</text>
+<text x="869.8" y="383.0" class="lbl" text-anchor="start">C20</text>
+</g>
+<g><title>C21 · 100nF · Amp decoupling</title><line x1="793.0" y1="397.0" x2="793.0" y2="361.0" class="ld"/>
+<ellipse cx="793.0" cy="379.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="804.0" y="383.0" class="lbl" text-anchor="start">C21</text>
+</g>
+<g><title>J2 · 2-pin 5.08 · Speaker 4-8 ohm 3-5 W (never to GND)</title><rect x="1052.2" y="557.2" width="45.0" height="75.6" class="p-term" rx="3"/>
+<text x="1074.7" y="552.2" class="lbl" text-anchor="middle">J2 SPK</text>
+</g>
+<g><title>R21 · 1k · PTT series (ESD / cable)</title><line x1="649.0" y1="595.0" x2="649.0" y2="667.0" class="ld"/>
+<g transform="translate(649.0,631.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="660.0" y="635.0" class="lbl" text-anchor="start">R21</text>
+</g>
+<g><title>R20 · 10k · PTT pull-up</title><line x1="613.0" y1="523.0" x2="613.0" y2="595.0" class="ld"/>
+<g transform="translate(613.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="624.0" y="563.0" class="lbl" text-anchor="start">R20</text>
+</g>
+<g><title>C60 · 100nF · PTT debounce</title><line x1="577.0" y1="595.0" x2="577.0" y2="613.0" class="ld"/>
+<ellipse cx="577.0" cy="604.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="588.0" y="608.0" class="lbl" text-anchor="start">C60</text>
+</g>
+<g><title>R22 · 470R · MIC-LIVE LED resistor</title><line x1="541.0" y1="523.0" x2="541.0" y2="595.0" class="ld"/>
+<g transform="translate(541.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="552.0" y="563.0" class="lbl" text-anchor="start">R22</text>
+</g>
+<g><title>LED1 · Red 5 mm · MIC LIVE (active-low on GPIO2)</title><line x1="541.0" y1="613.0" x2="541.0" y2="631.0" class="ld"/>
+<circle cx="541.0" cy="622.0" r="11.2" class="p-led"/>
+<text x="527.0" y="626.0" class="lbl" text-anchor="end">LED1</text>
+</g>
+<g><title>R23 · 10k · GPIO2 pull-up (strap pin stays HIGH)</title><line x1="505.0" y1="523.0" x2="505.0" y2="595.0" class="ld"/>
+<g transform="translate(505.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="516.0" y="563.0" class="lbl" text-anchor="start">R23</text>
+</g>
+<g><title>R24 · 330R · WS2812 data series</title><line x1="469.0" y1="505.0" x2="469.0" y2="577.0" class="ld"/>
+<g transform="translate(469.0,541.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="480.0" y="545.0" class="lbl" text-anchor="start">R24</text>
+</g>
+<g><title>LED2 · WS2812B breakout · Status pixel (check pin labels on your breakout)</title><rect x="442.9" y="568.9" width="16.2" height="52.2" class="p-hdr" rx="3"/>
+<text x="451.0" y="564.9" class="lbl" text-anchor="middle">LED2</text>
+</g>
+<g><title>D4 · 1N4148 · Drops WS2812 VDD to ~4.3 V so 3.3 V data is valid</title><line x1="433.0" y1="523.0" x2="433.0" y2="595.0" class="ld"/>
+<g transform="translate(433.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-dio"/>
+<rect x="19.3" y="-4.0" width="3.2" height="8" class="band"/>
+</g>
+<text x="444.0" y="563.0" class="lbl" text-anchor="start">D4</text>
+</g>
+<g><title>C61 · 100nF · WS2812 decoupling</title><line x1="433.0" y1="613.0" x2="433.0" y2="631.0" class="ld"/>
+<ellipse cx="433.0" cy="622.0" rx="4.5" ry="6" class="p-cer"/>
+<text x="444.0" y="626.0" class="lbl" text-anchor="start">C61</text>
+</g>
+<g><title>U4 · MAX485 DIP-8 · RS485 transceiver in DIP-8 socket, notch up</title><rect x="244.9" y="495.1" width="70.2" height="73.8" class="p-dip" rx="3"/>
+<text x="280.0" y="530.0" class="plbl" text-anchor="middle">U4 MAX485</text>
+<path d="M275.0,495.1 a5,5 0 0 0 10,0" class="notch"/>
+</g>
+<g><title>R30 · 2.2k · RO divider top (5 V -&gt; 3.0 V)</title><line x1="325.0" y1="505.0" x2="397.0" y2="505.0" class="ld"/>
+<g transform="translate(361.0,505.0) rotate(0.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="361.0" y="496.0" class="lbl" text-anchor="middle">R30</text>
+</g>
+<g><title>R31 · 3.3k · RO divider bottom</title><line x1="397.0" y1="523.0" x2="397.0" y2="595.0" class="ld"/>
+<g transform="translate(397.0,559.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="408.0" y="563.0" class="lbl" text-anchor="start">R31</text>
+</g>
+<g><title>R32 · 10k · DE pull-down: receive mode at boot</title><line x1="343.0" y1="541.0" x2="343.0" y2="595.0" class="ld"/>
+<g transform="translate(343.0,568.0) rotate(90.0)"><rect x="-21.0" y="-4.0" width="42.0" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="354.0" y="572.0" class="lbl" text-anchor="start">R32</text>
+</g>
+<g><title>J6 · 3-pin 5.08 · RS485 BUS IN</title><rect x="38.8" y="413.2" width="45.0" height="111.6" class="p-term" rx="3"/>
+<text x="61.3" y="408.2" class="lbl" text-anchor="middle">J6 BUS IN</text>
+</g>
+<g><title>J7 · 3-pin 5.08 · RS485 BUS OUT (parallel to J6)</title><rect x="38.8" y="557.2" width="45.0" height="111.6" class="p-term" rx="3"/>
+<text x="61.3" y="552.2" class="lbl" text-anchor="middle">J7 BUS OUT</text>
+</g>
+<g><title>JP1 · 2-pin + jumper · TERM: fit ONLY on the two end units</title><rect x="172.9" y="424.9" width="16.2" height="34.2" class="p-hdr" rx="3"/>
+<text x="181.0" y="420.9" class="lbl" text-anchor="middle">JP1 TERM</text>
+</g>
+<g><title>R33 · 120R · Termination</title><line x1="163.0" y1="451.0" x2="163.0" y2="469.0" class="ld"/>
+<circle cx="163.0" cy="451.0" r="5.5" class="p-res"/>
+<text x="172.0" y="455.0" class="lbl" text-anchor="start">R33</text>
+</g>
+<g><title>R34 · 560R · Fail-safe bias A -&gt; 5V (master only)</title><line x1="199.0" y1="433.0" x2="199.0" y2="415.0" class="ld"/>
+<circle cx="199.0" cy="433.0" r="5.5" class="p-res"/>
+<text x="208.0" y="437.0" class="lbl" text-anchor="start">R34</text>
+</g>
+<g><title>JP2A · 2-pin + jumper · BIAS A: fit ONLY on the master</title><rect x="154.9" y="406.9" width="34.2" height="16.2" class="p-hdr" rx="3"/>
+<text x="172.0" y="402.9" class="lbl" text-anchor="middle">JP2A</text>
+</g>
+<g><title>R35 · 560R · Fail-safe bias B -&gt; GND (master only)</title><line x1="199.0" y1="469.0" x2="199.0" y2="487.0" class="ld"/>
+<circle cx="199.0" cy="469.0" r="5.5" class="p-res"/>
+<text x="208.0" y="473.0" class="lbl" text-anchor="start">R35</text>
+</g>
+<g><title>JP2B · 2-pin + jumper · BIAS B: fit ONLY on the master</title><rect x="154.9" y="478.9" width="34.2" height="16.2" class="p-hdr" rx="3"/>
+<text x="172.0" y="474.9" class="lbl" text-anchor="middle">JP2B</text>
+</g>
+<g><title>R36 · 100R 1/2W · Bus G to local GND (limits ground-loop current)</title><line x1="145.0" y1="505.0" x2="145.0" y2="577.0" class="ld"/>
+<g transform="translate(145.0,541.0) rotate(90.0)"><rect x="-24.3" y="-4.0" width="48.6" height="8" rx="3.5" class="p-res"/>
+</g>
+<text x="156.0" y="545.0" class="lbl" text-anchor="start">R36</text>
+</g>
+</g>
+<circle cx="1063.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="1027.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="991.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="973.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="901.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="865.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="865.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="829.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="793.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="793.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="289.0" r="3.6" class="pad"/>
+<circle cx="811.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="811.0" cy="289.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="163.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="181.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="631.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="163.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="181.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="523.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="487.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="487.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="397.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="469.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="199.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="127.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="109.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="109.0" cy="91.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="73.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="181.0" r="3.6" class="pad"/>
+<circle cx="127.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="145.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="163.0" cy="145.0" r="3.6" class="pad"/>
+<circle cx="145.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="415.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="343.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="325.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="325.0" cy="109.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="271.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="271.0" cy="127.0" r="3.6" class="pad"/>
+<circle cx="325.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="397.0" cy="199.0" r="3.6" class="pad"/>
+<circle cx="433.0" cy="217.0" r="3.6" class="pad"/>
+<circle cx="433.0" cy="235.0" r="3.6" class="pad"/>
+<circle cx="991.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="973.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="955.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="937.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="919.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="901.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="883.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="919.0" cy="397.0" r="3.6" class="pad"/>
+<circle cx="919.0" cy="325.0" r="3.6" class="pad"/>
+<circle cx="847.0" cy="397.0" r="3.6" class="pad"/>
+<circle cx="847.0" cy="361.0" r="3.6" class="pad"/>
+<circle cx="793.0" cy="397.0" r="3.6" class="pad"/>
+<circle cx="793.0" cy="361.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="1063.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="649.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="649.0" cy="667.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="613.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="577.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="577.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="541.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="541.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="541.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="541.0" cy="631.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="505.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="469.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="469.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="451.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="451.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="451.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="433.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="433.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="433.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="433.0" cy="631.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="541.0" r="3.6" class="pad"/>
+<circle cx="307.0" cy="559.0" r="3.6" class="pad"/>
+<circle cx="253.0" cy="559.0" r="3.6" class="pad"/>
+<circle cx="253.0" cy="541.0" r="3.6" class="pad"/>
+<circle cx="253.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="253.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="325.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="397.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="397.0" cy="523.0" r="3.6" class="pad"/>
+<circle cx="397.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="343.0" cy="541.0" r="3.6" class="pad"/>
+<circle cx="343.0" cy="595.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="469.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="577.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="613.0" r="3.6" class="pad"/>
+<circle cx="73.0" cy="649.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="451.0" r="3.6" class="pad"/>
+<circle cx="163.0" cy="451.0" r="3.6" class="pad"/>
+<circle cx="163.0" cy="469.0" r="3.6" class="pad"/>
+<circle cx="199.0" cy="433.0" r="3.6" class="pad"/>
+<circle cx="199.0" cy="415.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="415.0" r="3.6" class="pad"/>
+<circle cx="163.0" cy="415.0" r="3.6" class="pad"/>
+<circle cx="199.0" cy="469.0" r="3.6" class="pad"/>
+<circle cx="199.0" cy="487.0" r="3.6" class="pad"/>
+<circle cx="181.0" cy="487.0" r="3.6" class="pad"/>
+<circle cx="163.0" cy="487.0" r="3.6" class="pad"/>
+<circle cx="145.0" cy="505.0" r="3.6" class="pad"/>
+<circle cx="145.0" cy="577.0" r="3.6" class="pad"/>
+<g class="wires">
+<g class="w" id="w0m" data-i="0"><title>W1 12V to buck IN+</title><path d="M883.0,109.0 Q917.2,172.0 973.0,217.0" class="wo"/><path d="M883.0,109.0 Q917.2,172.0 973.0,217.0" class="wi" stroke="#f08a24"/><circle cx="883.0" cy="109.0" r="3.4" fill="#f08a24"/><circle cx="973.0" cy="217.0" r="3.4" fill="#f08a24"/></g>
+<g class="w" id="w1m" data-i="1"><title>W2 GND to buck IN-</title><path d="M1009.0,145.0 Q1005.4,220.6 973.0,289.0" class="wo"/><path d="M1009.0,145.0 Q1005.4,220.6 973.0,289.0" class="wi" stroke="#1d1d1f"/><circle cx="1009.0" cy="145.0" r="3.4" fill="#1d1d1f"/><circle cx="973.0" cy="289.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w2m" data-i="2"><title>W3 5V to D3 (C3 supply)</title><path d="M721.0,217.0 Q562.6,119.8 379.0,91.0" class="wo"/><path d="M721.0,217.0 Q562.6,119.8 379.0,91.0" class="wi" stroke="#d92626"/><circle cx="721.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="379.0" cy="91.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w3m" data-i="3"><title>W4 GND STAR to C3 GND bus</title><path d="M757.0,289.0 Q586.0,229.6 451.0,109.0" class="wo"/><path d="M757.0,289.0 Q586.0,229.6 451.0,109.0" class="wi" stroke="#1d1d1f"/><circle cx="757.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="451.0" cy="109.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w4m" data-i="4"><title>W5 12V to mic filter R1</title><path d="M775.0,109.0 Q499.6,35.2 217.0,73.0" class="wo"/><path d="M775.0,109.0 Q499.6,35.2 217.0,73.0" class="wi" stroke="#f08a24"/><circle cx="775.0" cy="109.0" r="3.4" fill="#f08a24"/><circle cx="217.0" cy="73.0" r="3.4" fill="#f08a24"/></g>
+<g class="w" id="w5m" data-i="5"><title>W6 C53 GND</title><path d="M433.0,235.0 Q411.4,173.8 415.0,109.0" class="wo"/><path d="M433.0,235.0 Q411.4,173.8 415.0,109.0" class="wi" stroke="#1d1d1f"/><circle cx="433.0" cy="235.0" r="3.4" fill="#1d1d1f"/><circle cx="415.0" cy="109.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w6m" data-i="6"><title>W7 5V to amp VIN</title><path d="M757.0,217.0 Q748.0,308.8 775.0,397.0" class="wo"/><path d="M757.0,217.0 Q748.0,308.8 775.0,397.0" class="wi" stroke="#d92626"/><circle cx="757.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="775.0" cy="397.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w7m" data-i="7"><title>W8 GND STAR to amp</title><path d="M775.0,289.0 Q782.2,325.0 775.0,361.0" class="wo"/><path d="M775.0,289.0 Q782.2,325.0 775.0,361.0" class="wi" stroke="#1d1d1f"/><circle cx="775.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="775.0" cy="361.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w8m" data-i="8"><title>W9 I2S BCLK  (GPIO5)</title><path d="M649.0,91.0 Q778.6,285.4 973.0,415.0" class="wo"/><path d="M649.0,91.0 Q778.6,285.4 973.0,415.0" class="wi" stroke="#169b4b"/><circle cx="649.0" cy="91.0" r="3.4" fill="#169b4b"/><circle cx="973.0" cy="415.0" r="3.4" fill="#169b4b"/></g>
+<g class="w" id="w9m" data-i="9"><title>W10 I2S LRC  (GPIO6)</title><path d="M649.0,109.0 Q850.6,227.8 991.0,415.0" class="wo"/><path d="M649.0,109.0 Q850.6,227.8 991.0,415.0" class="wi" stroke="#2563eb"/><circle cx="649.0" cy="109.0" r="3.4" fill="#2563eb"/><circle cx="991.0" cy="415.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w10m" data-i="10"><title>W11 I2S DIN  (GPIO7)</title><path d="M649.0,127.0 Q773.2,301.6 955.0,415.0" class="wo"/><path d="M649.0,127.0 Q773.2,301.6 955.0,415.0" class="wi" stroke="#7c3aed"/><circle cx="649.0" cy="127.0" r="3.4" fill="#7c3aed"/><circle cx="955.0" cy="415.0" r="3.4" fill="#7c3aed"/></g>
+<g class="w" id="w11m" data-i="11"><title>W12 AMP SD  (GPIO10)</title><path d="M649.0,181.0 Q807.4,271.0 919.0,415.0" class="wo"/><path d="M649.0,181.0 Q807.4,271.0 919.0,415.0" class="wi" stroke="#f4f4f2"/><circle cx="649.0" cy="181.0" r="3.4" fill="#f4f4f2" stroke="#555" /><circle cx="919.0" cy="415.0" r="3.4" fill="#f4f4f2" stroke="#555" /></g>
+<g class="w" id="w12m" data-i="12"><title>W13 Speaker +</title><path d="M973.0,562.6 Q1016.6,578.8 1063.0,577.0" class="wo"/><path d="M973.0,562.6 Q1016.6,578.8 1063.0,577.0" class="wi" stroke="#b4232a"/><circle cx="973.0" cy="562.6" r="3.4" fill="#b4232a"/><circle cx="1063.0" cy="577.0" r="3.4" fill="#b4232a"/></g>
+<g class="w" id="w13m" data-i="13"><title>W14 Speaker -</title><path d="M901.0,562.6 Q987.0,571.6 1063.0,613.0" class="wo"/><path d="M901.0,562.6 Q987.0,571.6 1063.0,613.0" class="wi" stroke="#b4232a"/><circle cx="901.0" cy="562.6" r="3.4" fill="#b4232a"/><circle cx="1063.0" cy="613.0" r="3.4" fill="#b4232a"/></g>
+<g class="w" id="w14m" data-i="14"><title>W15 3V3 to UI pull-ups</title><path d="M433.0,127.0 Q465.4,339.4 577.0,523.0" class="wo"/><path d="M433.0,127.0 Q465.4,339.4 577.0,523.0" class="wi" stroke="#8a5a2b"/><circle cx="433.0" cy="127.0" r="3.4" fill="#8a5a2b"/><circle cx="577.0" cy="523.0" r="3.4" fill="#8a5a2b"/></g>
+<g class="w" id="w15m" data-i="15"><title>W16 5V to D4 (WS2812)</title><path d="M739.0,217.0 Q623.8,389.8 451.0,505.0" class="wo"/><path d="M739.0,217.0 Q623.8,389.8 451.0,505.0" class="wi" stroke="#d92626"/><circle cx="739.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="451.0" cy="505.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w16m" data-i="16"><title>W17 GND STAR to UI</title><path d="M739.0,289.0 Q611.2,460.0 559.0,667.0" class="wo"/><path d="M739.0,289.0 Q611.2,460.0 559.0,667.0" class="wi" stroke="#1d1d1f"/><circle cx="739.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="559.0" cy="667.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w17m" data-i="17"><title>W18 PTT  (GPIO3)</title><path d="M505.0,163.0 Q593.2,370.0 595.0,595.0" class="wo"/><path d="M505.0,163.0 Q593.2,370.0 595.0,595.0" class="wi" stroke="#e8b500"/><circle cx="505.0" cy="163.0" r="3.4" fill="#e8b500"/><circle cx="595.0" cy="595.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w18m" data-i="18"><title>W19 PTT from MIC box (J5 pin 4)</title><path d="M91.0,181.0 Q317.8,497.8 649.0,703.0" class="wo"/><path d="M91.0,181.0 Q317.8,497.8 649.0,703.0" class="wi" stroke="#e8b500"/><circle cx="91.0" cy="181.0" r="3.4" fill="#e8b500"/><circle cx="649.0" cy="703.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w19m" data-i="19"><title>W20 MIC-LIVE LED  (GPIO2)</title><path d="M505.0,181.0 Q559.0,404.2 523.0,631.0" class="wo"/><path d="M505.0,181.0 Q559.0,404.2 523.0,631.0" class="wi" stroke="#7c3aed"/><circle cx="505.0" cy="181.0" r="3.4" fill="#7c3aed"/><circle cx="523.0" cy="631.0" r="3.4" fill="#7c3aed"/></g>
+<g class="w" id="w20m" data-i="20"><title>W21 Status pixel  (GPIO4)</title><path d="M505.0,145.0 Q460.0,323.2 487.0,505.0" class="wo"/><path d="M505.0,145.0 Q460.0,323.2 487.0,505.0" class="wi" stroke="#2563eb"/><circle cx="505.0" cy="145.0" r="3.4" fill="#2563eb"/><circle cx="487.0" cy="505.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w21m" data-i="21"><title>W22 RS485 RX  (GPIO20)</title><path d="M649.0,199.0 Q562.6,375.4 415.0,505.0" class="wo"/><path d="M649.0,199.0 Q562.6,375.4 415.0,505.0" class="wi" stroke="#8c939c"/><circle cx="649.0" cy="199.0" r="3.4" fill="#8c939c"/><circle cx="415.0" cy="505.0" r="3.4" fill="#8c939c"/></g>
+<g class="w" id="w22m" data-i="22"><title>W23 RS485 TX -&gt; DI  (GPIO21)</title><path d="M649.0,217.0 Q442.0,362.8 307.0,577.0" class="wo"/><path d="M649.0,217.0 Q442.0,362.8 307.0,577.0" class="wi" stroke="#e8b500"/><circle cx="649.0" cy="217.0" r="3.4" fill="#e8b500"/><circle cx="307.0" cy="577.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w23m" data-i="23"><title>W24 RS485 DE//RE  (GPIO1)</title><path d="M505.0,199.0 Q449.2,388.0 325.0,541.0" class="wo"/><path d="M505.0,199.0 Q449.2,388.0 325.0,541.0" class="wi" stroke="#169b4b"/><circle cx="505.0" cy="199.0" r="3.4" fill="#169b4b"/><circle cx="325.0" cy="541.0" r="3.4" fill="#169b4b"/></g>
+<g class="w" id="w24m" data-i="24"><title>W25 5V to MAX485 VCC</title><path d="M793.0,217.0 Q485.2,305.2 235.0,505.0" class="wo"/><path d="M793.0,217.0 Q485.2,305.2 235.0,505.0" class="wi" stroke="#d92626"/><circle cx="793.0" cy="217.0" r="3.4" fill="#d92626"/><circle cx="235.0" cy="505.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w25m" data-i="25"><title>W26 5V to bias jumper</title><path d="M235.0,487.0 Q182.8,460.0 145.0,415.0" class="wo"/><path d="M235.0,487.0 Q182.8,460.0 145.0,415.0" class="wi" stroke="#d92626"/><circle cx="235.0" cy="487.0" r="3.4" fill="#d92626"/><circle cx="145.0" cy="415.0" r="3.4" fill="#d92626"/></g>
+<g class="w" id="w26m" data-i="26"><title>W27 GND STAR to RS485</title><path d="M721.0,289.0 Q506.8,424.0 361.0,631.0" class="wo"/><path d="M721.0,289.0 Q506.8,424.0 361.0,631.0" class="wi" stroke="#1d1d1f"/><circle cx="721.0" cy="289.0" r="3.4" fill="#1d1d1f"/><circle cx="361.0" cy="631.0" r="3.4" fill="#1d1d1f"/></g>
+<g class="w" id="w27m" data-i="27"><title>W28 Bus A (U4 pin 6)</title><path d="M235.0,541.0 Q215.2,488.8 217.0,433.0" class="wo"/><path d="M235.0,541.0 Q215.2,488.8 217.0,433.0" class="wi" stroke="#e8b500"/><circle cx="235.0" cy="541.0" r="3.4" fill="#e8b500"/><circle cx="217.0" cy="433.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w28m" data-i="28"><title>W29 Bus B (U4 pin 7)</title><path d="M235.0,523.0 Q231.4,494.2 217.0,469.0" class="wo"/><path d="M235.0,523.0 Q231.4,494.2 217.0,469.0" class="wi" stroke="#2563eb"/><circle cx="235.0" cy="523.0" r="3.4" fill="#2563eb"/><circle cx="217.0" cy="469.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w29m" data-i="29"><title>W30 J7 A to J6 A</title><path d="M73.0,577.0 Q76.6,501.4 109.0,433.0" class="wo"/><path d="M73.0,577.0 Q76.6,501.4 109.0,433.0" class="wi" stroke="#e8b500"/><circle cx="73.0" cy="577.0" r="3.4" fill="#e8b500"/><circle cx="109.0" cy="433.0" r="3.4" fill="#e8b500"/></g>
+<g class="w" id="w30m" data-i="30"><title>W31 J7 B to J6 B</title><path d="M73.0,613.0 Q105.4,544.6 109.0,469.0" class="wo"/><path d="M73.0,613.0 Q105.4,544.6 109.0,469.0" class="wi" stroke="#2563eb"/><circle cx="73.0" cy="613.0" r="3.4" fill="#2563eb"/><circle cx="109.0" cy="469.0" r="3.4" fill="#2563eb"/></g>
+<g class="w" id="w31m" data-i="31"><title>W32 J7 G to J6 G</title><path d="M73.0,649.0 Q76.6,573.4 109.0,505.0" class="wo"/><path d="M73.0,649.0 Q76.6,573.4 109.0,505.0" class="wi" stroke="#8c939c"/><circle cx="73.0" cy="649.0" r="3.4" fill="#8c939c"/><circle cx="109.0" cy="505.0" r="3.4" fill="#8c939c"/></g>
+</g>
+<circle cx="631.0" cy="100.0" r="3" class="hot"><title>Keep apart: I2S_BCLK / I2S_LRC</title></circle>
+<circle cx="631.0" cy="118.0" r="3" class="hot"><title>Keep apart: I2S_LRC / I2S_DIN</title></circle>
+<circle cx="631.0" cy="136.0" r="3" class="hot"><title>Keep apart: I2S_DIN / NC_G8</title></circle>
+<circle cx="631.0" cy="154.0" r="3" class="hot"><title>Keep apart: NC_G8 / NC_G9</title></circle>
+<circle cx="631.0" cy="172.0" r="3" class="hot"><title>Keep apart: NC_G9 / AMP_SD</title></circle>
+<circle cx="631.0" cy="190.0" r="3" class="hot"><title>Keep apart: AMP_SD / RX_3V</title></circle>
+<circle cx="631.0" cy="208.0" r="3" class="hot"><title>Keep apart: RX_3V / DI</title></circle>
+<circle cx="523.0" cy="100.0" r="3" class="hot"><title>Keep apart: 5V_C3 / GND</title></circle>
+<circle cx="523.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / 3V3</title></circle>
+<circle cx="523.0" cy="136.0" r="3" class="hot"><title>Keep apart: 3V3 / GPIO4</title></circle>
+<circle cx="523.0" cy="154.0" r="3" class="hot"><title>Keep apart: GPIO4 / N_PTT</title></circle>
+<circle cx="523.0" cy="172.0" r="3" class="hot"><title>Keep apart: N_PTT / LED_K</title></circle>
+<circle cx="523.0" cy="190.0" r="3" class="hot"><title>Keep apart: LED_K / DE</title></circle>
+<circle cx="523.0" cy="208.0" r="3" class="hot"><title>Keep apart: DE / MIC_ADC</title></circle>
+<circle cx="487.0" cy="100.0" r="3" class="hot"><title>Keep apart: 5V_C3 / GND</title></circle>
+<circle cx="487.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / 3V3</title></circle>
+<circle cx="397.0" cy="100.0" r="3" class="hot"><title>Keep apart: 5V / GND</title></circle>
+<circle cx="469.0" cy="100.0" r="3" class="hot"><title>Keep apart: 5V_C3 / GND</title></circle>
+<circle cx="109.0" cy="82.0" r="3" class="hot"><title>Keep apart: MIC12 / GND</title></circle>
+<circle cx="136.0" cy="145.0" r="3" class="hot"><title>Keep apart: WIPER / AUDIO</title></circle>
+<circle cx="154.0" cy="145.0" r="3" class="hot"><title>Keep apart: GND / WIPER</title></circle>
+<circle cx="325.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / VB</title></circle>
+<circle cx="433.0" cy="226.0" r="3" class="hot"><title>Keep apart: MIC_ADC / GND</title></circle>
+<circle cx="982.0" cy="433.0" r="3" class="hot"><title>Keep apart: I2S_LRC / I2S_BCLK</title></circle>
+<circle cx="964.0" cy="433.0" r="3" class="hot"><title>Keep apart: I2S_BCLK / I2S_DIN</title></circle>
+<circle cx="946.0" cy="433.0" r="3" class="hot"><title>Keep apart: I2S_DIN / GAIN_NC</title></circle>
+<circle cx="928.0" cy="433.0" r="3" class="hot"><title>Keep apart: GAIN_NC / AMP_SD</title></circle>
+<circle cx="910.0" cy="433.0" r="3" class="hot"><title>Keep apart: AMP_SD / GND</title></circle>
+<circle cx="892.0" cy="433.0" r="3" class="hot"><title>Keep apart: GND / 5V</title></circle>
+<circle cx="910.0" cy="397.0" r="3" class="hot"><title>Keep apart: AMP_SD / GND</title></circle>
+<circle cx="577.0" cy="604.0" r="3" class="hot"><title>Keep apart: N_PTT / GND</title></circle>
+<circle cx="541.0" cy="622.0" r="3" class="hot"><title>Keep apart: LED_A / LED_K</title></circle>
+<circle cx="460.0" cy="505.0" r="3" class="hot"><title>Keep apart: GPIO4 / 5V</title></circle>
+<circle cx="451.0" cy="586.0" r="3" class="hot"><title>Keep apart: PIX_DIN / PIX_VDD</title></circle>
+<circle cx="451.0" cy="604.0" r="3" class="hot"><title>Keep apart: PIX_VDD / GND</title></circle>
+<circle cx="442.0" cy="613.0" r="3" class="hot"><title>Keep apart: GND / PIX_VDD</title></circle>
+<circle cx="433.0" cy="622.0" r="3" class="hot"><title>Keep apart: PIX_VDD / GND</title></circle>
+<circle cx="307.0" cy="514.0" r="3" class="hot"><title>Keep apart: RO_5V / DE</title></circle>
+<circle cx="307.0" cy="550.0" r="3" class="hot"><title>Keep apart: DE / DI</title></circle>
+<circle cx="253.0" cy="550.0" r="3" class="hot"><title>Keep apart: A / GND</title></circle>
+<circle cx="253.0" cy="532.0" r="3" class="hot"><title>Keep apart: B / A</title></circle>
+<circle cx="253.0" cy="514.0" r="3" class="hot"><title>Keep apart: 5V / B</title></circle>
+<circle cx="181.0" cy="442.0" r="3" class="hot"><title>Keep apart: A / JP1_2</title></circle>
+<circle cx="181.0" cy="460.0" r="3" class="hot"><title>Keep apart: JP1_2 / B</title></circle>
+<circle cx="163.0" cy="460.0" r="3" class="hot"><title>Keep apart: JP1_2 / B</title></circle>
+<circle cx="163.0" cy="478.0" r="3" class="hot"><title>Keep apart: B / GND</title></circle>
+<circle cx="199.0" cy="424.0" r="3" class="hot"><title>Keep apart: JP2A / A</title></circle>
+<circle cx="172.0" cy="415.0" r="3" class="hot"><title>Keep apart: JP2A / 5V</title></circle>
+<circle cx="181.0" cy="424.0" r="3" class="hot"><title>Keep apart: JP2A / A</title></circle>
+<circle cx="163.0" cy="424.0" r="3" class="hot"><title>Keep apart: 5V / A</title></circle>
+<circle cx="199.0" cy="478.0" r="3" class="hot"><title>Keep apart: B / JP2B</title></circle>
+<circle cx="172.0" cy="487.0" r="3" class="hot"><title>Keep apart: JP2B / GND</title></circle>
+<circle cx="649.0" cy="100.0" r="3" class="hot"><title>Keep apart: I2S_BCLK / I2S_LRC</title></circle>
+<circle cx="649.0" cy="118.0" r="3" class="hot"><title>Keep apart: I2S_LRC / I2S_DIN</title></circle>
+<circle cx="649.0" cy="190.0" r="3" class="hot"><title>Keep apart: AMP_SD / RX_3V</title></circle>
+<circle cx="649.0" cy="208.0" r="3" class="hot"><title>Keep apart: RX_3V / DI</title></circle>
+<circle cx="505.0" cy="154.0" r="3" class="hot"><title>Keep apart: GPIO4 / N_PTT</title></circle>
+<circle cx="505.0" cy="172.0" r="3" class="hot"><title>Keep apart: N_PTT / LED_K</title></circle>
+<circle cx="505.0" cy="190.0" r="3" class="hot"><title>Keep apart: LED_K / DE</title></circle>
+<circle cx="505.0" cy="208.0" r="3" class="hot"><title>Keep apart: DE / MIC_ADC</title></circle>
+<circle cx="505.0" cy="100.0" r="3" class="hot"><title>Keep apart: 5V_C3 / GND</title></circle>
+<circle cx="505.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / 3V3</title></circle>
+<circle cx="469.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / 3V3</title></circle>
+<circle cx="451.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / 3V3</title></circle>
+<circle cx="433.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / 3V3</title></circle>
+<circle cx="415.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / 3V3</title></circle>
+<circle cx="343.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / VB</title></circle>
+<circle cx="307.0" cy="118.0" r="3" class="hot"><title>Keep apart: GND / VB</title></circle>
+<circle cx="505.0" cy="136.0" r="3" class="hot"><title>Keep apart: 3V3 / GPIO4</title></circle>
+<circle cx="379.0" cy="100.0" r="3" class="hot"><title>Keep apart: 5V / GND</title></circle>
+<circle cx="982.0" cy="415.0" r="3" class="hot"><title>Keep apart: I2S_LRC / I2S_BCLK</title></circle>
+<circle cx="964.0" cy="415.0" r="3" class="hot"><title>Keep apart: I2S_BCLK / I2S_DIN</title></circle>
+<circle cx="910.0" cy="415.0" r="3" class="hot"><title>Keep apart: AMP_SD / GND</title></circle>
+<circle cx="892.0" cy="415.0" r="3" class="hot"><title>Keep apart: GND / 5V</title></circle>
+<circle cx="892.0" cy="397.0" r="3" class="hot"><title>Keep apart: GND / 5V</title></circle>
+<circle cx="235.0" cy="514.0" r="3" class="hot"><title>Keep apart: 5V / B</title></circle>
+<circle cx="235.0" cy="532.0" r="3" class="hot"><title>Keep apart: B / A</title></circle>
+<circle cx="163.0" cy="442.0" r="3" class="hot"><title>Keep apart: A / JP1_2</title></circle>
+<circle cx="181.0" cy="478.0" r="3" class="hot"><title>Keep apart: B / JP2B</title></circle>
+<circle cx="145.0" cy="424.0" r="3" class="hot"><title>Keep apart: 5V / A</title></circle>
+<circle cx="154.0" cy="505.0" r="3" class="hot"><title>Keep apart: GND / BUS_G</title></circle>
+</svg></div></figure>
+<figcaption>Coordinates are (x, y): x counts holes left→right and y top→bottom as seen from the component side. On the solder side, the same hole numbers sit mirrored left↔right.</figcaption>
+<ul class="legend"><li><span class="sw" style="background:#f08a24"></span>12 V</li><li><span class="sw" style="background:#d92626"></span>5 V</li><li><span class="sw" style="background:#8a5a2b"></span>3V3</li><li><span class="sw" style="background:#1d1d1f"></span>GND (from STAR)</li><li><span class="sw" style="background:#169b4b"></span>BCLK / DE</li><li><span class="sw" style="background:#2563eb"></span>LRC / pixel / bus B</li><li><span class="sw" style="background:#7c3aed"></span>DIN / LED</li><li><span class="sw" style="background:#f4f4f2"></span>AMP SD</li><li><span class="sw" style="background:#e8b500"></span>TX→DI / PTT / bus A</li><li><span class="sw" style="background:#8c939c"></span>RX / bus G</li><li><span class="sw" style="background:#5f666e"></span>solder-side bridge</li></ul>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+<div><h2>Before you start</h2><ul class="notes">
+<li><b>Mark hole (1,1)</b> with a marker on both sides. Count every coordinate from it.</li>
+<li><b>Modules sit on female headers</b> (C3, amp) or a socket (MAX485), never soldered direct. Solder the headers with the module plugged in so the spacing is exact.</li>
+<li><b>SuperMini orientation</b>: USB-C at the top edge, chip side up. The drawing assumes the left row is GPIO5,6,7,8,9,10,20,21 and the right row is 5V, GND, 3V3, GPIO4,3,2,1,0, top to bottom. <b>Read your module's silkscreen first.</b> If it is mirrored, swap which side each wire lands. Wires are named by GPIO.</li>
+<li><b>MAX98357A header order</b> assumed: LRC, BCLK, DIN, GAIN, SD, GND, VIN (Adafruit and most clones). Check yours.</li>
+<li><b>Buck module</b>: the layout is sized for MP1584EN (22 × 17 mm). An LM2596 board is bigger: mount it off-board and wire it to the same four holes.</li>
+<li><b>Bridges</b> are bare tinned copper wire on the solder side, soldered at every hole they cross. <b>Wires</b> are insulated single-core 0.5 mm (24 AWG). Use 22 AWG for 12 V, 5 V and STAR GND, and twisted 22 AWG for the speaker.</li>
+<li><b>J5 = MIC + PTT box</b>, 4 pins: 1 +12V, 2 GND, 3 AUDIO, 4 PTT. Use 4-core shielded cable up to 5 m, with the shield on pin 2 at the board end only. In the box: mic DC jack to pins 1/2, RCA centre to 3, RCA sleeve to 2, PTT switch between 4 and 2.</li>
+<li><b>Testing with the RS485 breakout</b> instead of a MAX485 in the socket: leave U4 empty and follow section 4.5a of PROJECT_MASTER.md. The wiring depends on the chip marking.</li>
+<li><b>C40</b> (100 nF) goes on the solder side, straight across MAX485 socket pins 8 and 5.</li>
+<li>THT parts replace the SMD ones in the BOM: D1 <b>1N5822</b> (for SS34), D2 <b>P6KE15A</b> (for SMBJ15A), D3 <b>1N5819</b> (for SS14).</li>
+<li>Jumpers: <b>JP1 TERM</b> only on the two end units of the chain. <b>JP2A + JP2B BIAS</b> only on the master.</li>
+</ul></div>
+<div><h2>Build order: one block, then its test</h2><ol class="steps"><li><h3>1 · Power</h3><p><b>Fit:</b> J1, F1, D1, C10, C11, D2, U1 (MP1584 on 4 corner pins), bridges B1–B8, W1–W2.</p><p><b>Test:</b> Feed 12 V with <b>nothing else fitted</b>. Turn U1 trimmer to <b>5.10 V</b> at the 5V pad (row 10). Reverse the 12 V leads: output must stay 0 V (D1 blocks). Load 5 V with a 10 Ω 5 W resistor: still ≥5.0 V.</p></li><li><h3>2 · ESP32-C3</h3><p><b>Fit:</b> Two 8-pin female headers, C30, D3, GND bus row 4, 3V3 row 5, taps, W3–W4 (5V to D3, STAR to GND bus).</p><p><b>Test:</b> Plug the SuperMini. 12 V in → 3V3 pin reads 3.3 V. Plug USB to the PC as well: nothing gets hot, the PC sees the port. Flash a blink sketch.</p></li><li><h3>3 · Amp</h3><p><b>Fit:</b> 7-pin female header, R10, C20, C21, J2, bridges, wires 5V/GND/BCLK/LRC/DIN/SD and the speaker pair.</p><p><b>Test:</b> Before plugging the amp: SD tap reads 0 V (R10). Plug amp + speaker, power up: silent (no pop). Run the 1 kHz tone test: clean tone; SD LOW mutes it.</p></li><li><h3>4 · Mic</h3><p><b>Fit:</b> R1, C50, J5 (4-pin), VR1, C1, R2, C52, R3, R4, R5, C53, the 12 V wire and the C53 GND wire.</p><p><b>Test:</b> No mic connected: GPIO0 ≈ 1.2 V DC, J5 +12V ≈ 11–12 V. Connect mic, speak at 30 cm, set VR1 for 0.25–0.3 V AC at GPIO0. Dump ADC over USB, view in Audacity.</p></li><li><h3>5 · UI</h3><p><b>Fit:</b> R20–R24, C60, C61, LED1, LED2, D4, wires 3V3/5V/GND/GPIO2/3/4.</p><p><b>Test:</b> GPIO3 reads HIGH; LOW while the PTT in the MIC box is pressed (or J5 pin 4 shorted to pin 2). GPIO2 HIGH at boot (LED off); LOW lights MIC LIVE. Pixel shows red/green/blue.</p></li><li><h3>6 · RS485</h3><p><b>Fit:</b> DIP-8 socket, C40 (solder side), R30–R36, JP1, JP2A/B, J6, J7, wires.</p><p><b>Test:</b> Socket empty: pin 1 to GPIO20 divider reads 0 V; DE (pin 3) reads 0 V with C3 unplugged. Fit MAX485. Loopback with a USB-RS485 dongle at 250 kbit/s, 10 000 frames, 0 errors. Power-cycle 20× with the dongle listening: no bytes at boot.</p></li></ol></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Wire list</h2><p class="hint">Lengths include about 25 % slack. Tick each wire as you fit it; ticks stay in this browser only.</p>
+<div class="scroll"><table class="stack" id="tw"><thead><tr><th>✓</th><th>#</th><th>Signal</th><th>From</th><th>To</th><th>Colour</th><th>cm</th><th>Note</th></tr></thead><tbody><tr data-i="0"><td><input type="checkbox" class="ck" data-k="w0" aria-label="W1 done"></td><td class="n">W1</td><td>12V to buck IN+</td><td>(12,4) · 12V_P</td><td>(7,10) · 12V_P</td><td><span class="sw" style="background:#f08a24"></span>orange</td><td class="n">3</td><td></td></tr><tr data-i="1"><td><input type="checkbox" class="ck" data-k="w1" aria-label="W2 done"></td><td class="n">W2</td><td>GND to buck IN-</td><td>(5,6) · GND</td><td>(7,14) · GND</td><td><span class="sw" style="background:#1d1d1f"></span>black</td><td class="n">4</td><td></td></tr><tr data-i="2"><td><input type="checkbox" class="ck" data-k="w2" aria-label="W3 done"></td><td class="n">W3</td><td>5V to D3 (C3 supply)</td><td>(21,10) · 5V</td><td>(40,3) · 5V</td><td><span class="sw" style="background:#d92626"></span>red</td><td class="n">7</td><td></td></tr><tr data-i="3"><td><input type="checkbox" class="ck" data-k="w3" aria-label="W4 done"></td><td class="n">W4</td><td>GND STAR to C3 GND bus</td><td>(19,14) · GND</td><td>(36,4) · GND</td><td><span class="sw" style="background:#1d1d1f"></span>black</td><td class="n">7</td><td></td></tr><tr data-i="4"><td><input type="checkbox" class="ck" data-k="w4" aria-label="W5 done"></td><td class="n">W5</td><td>12V to mic filter R1</td><td>(18,4) · 12V_P</td><td>(49,2) · 12V_P</td><td><span class="sw" style="background:#f08a24"></span>orange</td><td class="n">11</td><td></td></tr><tr data-i="5"><td><input type="checkbox" class="ck" data-k="w5" aria-label="W6 done"></td><td class="n">W6</td><td>C53 GND</td><td>C53.2 (37,11)</td><td>(38,4) · GND</td><td><span class="sw" style="background:#1d1d1f"></span>black</td><td class="n">3</td><td></td></tr><tr data-i="6"><td><input type="checkbox" class="ck" data-k="w6" aria-label="W7 done"></td><td class="n">W7</td><td>5V to amp VIN</td><td>(19,10) · 5V</td><td>(18,20) · 5V</td><td><span class="sw" style="background:#d92626"></span>red</td><td class="n">4</td><td></td></tr><tr data-i="7"><td><input type="checkbox" class="ck" data-k="w7" aria-label="W8 done"></td><td class="n">W8</td><td>GND STAR to amp</td><td>(18,14) · GND</td><td>(18,18) · GND</td><td><span class="sw" style="background:#1d1d1f"></span>black</td><td class="n">3</td><td></td></tr><tr data-i="8"><td><input type="checkbox" class="ck" data-k="w8" aria-label="W9 done"></td><td class="n">W9</td><td>I2S BCLK  (GPIO5)</td><td>(25,3) · I2S_BCLK</td><td>(7,21) · I2S_BCLK</td><td><span class="sw" style="background:#169b4b"></span>green</td><td class="n">9</td><td></td></tr><tr data-i="9"><td><input type="checkbox" class="ck" data-k="w9" aria-label="W10 done"></td><td class="n">W10</td><td>I2S LRC  (GPIO6)</td><td>(25,4) · I2S_LRC</td><td>(6,21) · I2S_LRC</td><td><span class="sw" style="background:#2563eb"></span>blue</td><td class="n">9</td><td></td></tr><tr data-i="10"><td><input type="checkbox" class="ck" data-k="w10" aria-label="W11 done"></td><td class="n">W11</td><td>I2S DIN  (GPIO7)</td><td>(25,5) · I2S_DIN</td><td>(8,21) · I2S_DIN</td><td><span class="sw" style="background:#7c3aed"></span>violet</td><td class="n">8</td><td></td></tr><tr data-i="11"><td><input type="checkbox" class="ck" data-k="w11" aria-label="W12 done"></td><td class="n">W12</td><td>AMP SD  (GPIO10)</td><td>(25,8) · AMP_SD</td><td>(10,21) · AMP_SD</td><td><span class="sw" style="background:#f4f4f2"></span>white</td><td class="n">7</td><td></td></tr><tr data-i="12"><td><input type="checkbox" class="ck" data-k="w12" aria-label="W13 done"></td><td class="n">W13</td><td>Speaker +</td><td>U3 OUT+ (on module)</td><td>J2.SPK+ (2,30)</td><td><span class="sw" style="background:#b4232a"></span>speaker cable</td><td class="n">3</td><td>from amp screw terminal, twisted pair</td></tr><tr data-i="13"><td><input type="checkbox" class="ck" data-k="w13" aria-label="W14 done"></td><td class="n">W14</td><td>Speaker -</td><td>U3 OUT- (on module)</td><td>J2.SPK- (2,32)</td><td><span class="sw" style="background:#b4232a"></span>speaker cable</td><td class="n">4</td><td>from amp screw terminal, twisted pair</td></tr><tr data-i="14"><td><input type="checkbox" class="ck" data-k="w14" aria-label="W15 done"></td><td class="n">W15</td><td>3V3 to UI pull-ups</td><td>(37,5) · 3V3</td><td>(29,27) · 3V3</td><td><span class="sw" style="background:#8a5a2b"></span>brown</td><td class="n">8</td><td></td></tr><tr data-i="15"><td><input type="checkbox" class="ck" data-k="w15" aria-label="W16 done"></td><td class="n">W16</td><td>5V to D4 (WS2812)</td><td>(20,10) · 5V</td><td>(36,26) · 5V</td><td><span class="sw" style="background:#d92626"></span>red</td><td class="n">8</td><td></td></tr><tr data-i="16"><td><input type="checkbox" class="ck" data-k="w16" aria-label="W17 done"></td><td class="n">W17</td><td>GND STAR to UI</td><td>(20,14) · GND</td><td>(30,35) · GND</td><td><span class="sw" style="background:#1d1d1f"></span>black</td><td class="n">8</td><td></td></tr><tr data-i="17"><td><input type="checkbox" class="ck" data-k="w17" aria-label="W18 done"></td><td class="n">W18</td><td>PTT  (GPIO3)</td><td>(33,7) · N_PTT</td><td>(28,31) · N_PTT</td><td><span class="sw" style="background:#e8b500"></span>yellow</td><td class="n">9</td><td></td></tr><tr data-i="18"><td><input type="checkbox" class="ck" data-k="w18" aria-label="W19 done"></td><td class="n">W19</td><td>PTT from MIC box (J5 pin 4)</td><td>(56,8) · PTT_EXT</td><td>(25,37) · PTT_EXT</td><td><span class="sw" style="background:#e8b500"></span>yellow</td><td class="n">14</td><td>to R21; PTT network stays in UI zone</td></tr><tr data-i="19"><td><input type="checkbox" class="ck" data-k="w19" aria-label="W20 done"></td><td class="n">W20</td><td>MIC-LIVE LED  (GPIO2)</td><td>(33,8) · LED_K</td><td>(32,33) · LED_K</td><td><span class="sw" style="background:#7c3aed"></span>violet</td><td class="n">9</td><td></td></tr><tr data-i="20"><td><input type="checkbox" class="ck" data-k="w20" aria-label="W21 done"></td><td class="n">W21</td><td>Status pixel  (GPIO4)</td><td>(33,6) · GPIO4</td><td>(34,26) · GPIO4</td><td><span class="sw" style="background:#2563eb"></span>blue</td><td class="n">7</td><td></td></tr><tr data-i="21"><td><input type="checkbox" class="ck" data-k="w21" aria-label="W22 done"></td><td class="n">W22</td><td>RS485 RX  (GPIO20)</td><td>(25,9) · RX_3V</td><td>(38,26) · RX_3V</td><td><span class="sw" style="background:#8c939c"></span>grey</td><td class="n">8</td><td></td></tr><tr data-i="22"><td><input type="checkbox" class="ck" data-k="w22" aria-label="W23 done"></td><td class="n">W23</td><td>RS485 TX -&gt; DI  (GPIO21)</td><td>(25,10) · DI</td><td>(44,30) · DI</td><td><span class="sw" style="background:#e8b500"></span>yellow</td><td class="n">10</td><td></td></tr><tr data-i="23"><td><input type="checkbox" class="ck" data-k="w23" aria-label="W24 done"></td><td class="n">W24</td><td>RS485 DE//RE  (GPIO1)</td><td>(33,9) · DE</td><td>(43,28) · DE</td><td><span class="sw" style="background:#169b4b"></span>green</td><td class="n">8</td><td></td></tr><tr data-i="24"><td><input type="checkbox" class="ck" data-k="w24" aria-label="W25 done"></td><td class="n">W25</td><td>5V to MAX485 VCC</td><td>(17,10) · 5V</td><td>(48,26) · 5V</td><td><span class="sw" style="background:#d92626"></span>red</td><td class="n">12</td><td></td></tr><tr data-i="25"><td><input type="checkbox" class="ck" data-k="w25" aria-label="W26 done"></td><td class="n">W26</td><td>5V to bias jumper</td><td>(48,25) · 5V</td><td>(53,21) · 5V</td><td><span class="sw" style="background:#d92626"></span>red</td><td class="n">3</td><td></td></tr><tr data-i="26"><td><input type="checkbox" class="ck" data-k="w26" aria-label="W27 done"></td><td class="n">W27</td><td>GND STAR to RS485</td><td>(21,14) · GND</td><td>(41,33) · GND</td><td><span class="sw" style="background:#1d1d1f"></span>black</td><td class="n">10</td><td></td></tr><tr data-i="27"><td><input type="checkbox" class="ck" data-k="w27" aria-label="W28 done"></td><td class="n">W28</td><td>Bus A (U4 pin 6)</td><td>(48,28) · A</td><td>(49,22) · A</td><td><span class="sw" style="background:#e8b500"></span>yellow (twisted pair)</td><td class="n">3</td><td>twist with B</td></tr><tr data-i="28"><td><input type="checkbox" class="ck" data-k="w28" aria-label="W29 done"></td><td class="n">W29</td><td>Bus B (U4 pin 7)</td><td>(48,27) · B</td><td>(49,24) · B</td><td><span class="sw" style="background:#2563eb"></span>blue (twisted pair)</td><td class="n">3</td><td>twist with A</td></tr><tr data-i="29"><td><input type="checkbox" class="ck" data-k="w29" aria-label="W30 done"></td><td class="n">W30</td><td>J7 A to J6 A</td><td>J7.A (57,30)</td><td>(55,22) · A</td><td><span class="sw" style="background:#e8b500"></span>yellow (twisted pair)</td><td class="n">4</td><td></td></tr><tr data-i="30"><td><input type="checkbox" class="ck" data-k="w30" aria-label="W31 done"></td><td class="n">W31</td><td>J7 B to J6 B</td><td>J7.B (57,32)</td><td>(55,24) · B</td><td><span class="sw" style="background:#2563eb"></span>blue (twisted pair)</td><td class="n">4</td><td></td></tr><tr data-i="31"><td><input type="checkbox" class="ck" data-k="w31" aria-label="W32 done"></td><td class="n">W32</td><td>J7 G to J6 G</td><td>J7.G (57,34)</td><td>(55,26) · BUS_G</td><td><span class="sw" style="background:#8c939c"></span>grey</td><td class="n">4</td><td></td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+<div><h2>Solder-side bridges</h2><div class="scroll"><table class="stack"><thead><tr><th>✓</th><th>#</th><th>Net</th><th>Path (corner holes)</th><th>Holes</th></tr></thead><tbody><tr><td><input type="checkbox" class="ck" data-k="b0" aria-label="bridge 1 done"></td><td class="n">B1</td><td>12V_IN</td><td>(2,4) → (4,4)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b1" aria-label="bridge 2 done"></td><td class="n">B2</td><td>PTC_OUT</td><td>(6,4) → (7,4)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b2" aria-label="bridge 3 done"></td><td class="n">B3</td><td>12V_P</td><td>(11,4) → (19,4)</td><td class="n">9</td></tr><tr><td><input type="checkbox" class="ck" data-k="b3" aria-label="bridge 4 done"></td><td class="n">B4</td><td>GND</td><td>(2,6) → (19,6)</td><td class="n">18</td></tr><tr><td><input type="checkbox" class="ck" data-k="b4" aria-label="bridge 5 done"></td><td class="n">B5</td><td>12V_P</td><td>(8,10) → (7,10)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b5" aria-label="bridge 6 done"></td><td class="n">B6</td><td>GND</td><td>(8,14) → (7,14)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b6" aria-label="bridge 7 done"></td><td class="n">B7</td><td>5V</td><td>(16,10) → (21,10)</td><td class="n">6</td></tr><tr><td><input type="checkbox" class="ck" data-k="b7" aria-label="bridge 8 done"></td><td class="n">B8</td><td>GND</td><td>(16,14) → (21,14)</td><td class="n">6</td></tr><tr><td><input type="checkbox" class="ck" data-k="b8" aria-label="bridge 9 done"></td><td class="n">B9</td><td>I2S_BCLK</td><td>(26,3) → (25,3)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b9" aria-label="bridge 10 done"></td><td class="n">B10</td><td>I2S_LRC</td><td>(26,4) → (25,4)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b10" aria-label="bridge 11 done"></td><td class="n">B11</td><td>I2S_DIN</td><td>(26,5) → (25,5)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b11" aria-label="bridge 12 done"></td><td class="n">B12</td><td>AMP_SD</td><td>(26,8) → (25,8)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b12" aria-label="bridge 13 done"></td><td class="n">B13</td><td>RX_3V</td><td>(26,9) → (25,9)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b13" aria-label="bridge 14 done"></td><td class="n">B14</td><td>DI</td><td>(26,10) → (25,10)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b14" aria-label="bridge 15 done"></td><td class="n">B15</td><td>GPIO4</td><td>(32,6) → (33,6)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b15" aria-label="bridge 16 done"></td><td class="n">B16</td><td>N_PTT</td><td>(32,7) → (33,7)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b16" aria-label="bridge 17 done"></td><td class="n">B17</td><td>LED_K</td><td>(32,8) → (33,8)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b17" aria-label="bridge 18 done"></td><td class="n">B18</td><td>DE</td><td>(32,9) → (33,9)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b18" aria-label="bridge 19 done"></td><td class="n">B19</td><td>5V_C3</td><td>(32,3) → (35,3)</td><td class="n">4</td></tr><tr><td><input type="checkbox" class="ck" data-k="b19" aria-label="bridge 20 done"></td><td class="n">B20</td><td>GND</td><td>(32,4) → (57,4)</td><td class="n">26</td></tr><tr><td><input type="checkbox" class="ck" data-k="b20" aria-label="bridge 21 done"></td><td class="n">B21</td><td>3V3</td><td>(32,5) → (38,5)</td><td class="n">7</td></tr><tr><td><input type="checkbox" class="ck" data-k="b21" aria-label="bridge 22 done"></td><td class="n">B22</td><td>MIC_ADC</td><td>(32,10) → (39,10) → (39,9)</td><td class="n">9</td></tr><tr><td><input type="checkbox" class="ck" data-k="b22" aria-label="bridge 23 done"></td><td class="n">B23</td><td>5V</td><td>(39,3) → (40,3)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b23" aria-label="bridge 24 done"></td><td class="n">B24</td><td>12V_P</td><td>(49,2) → (50,2)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b24" aria-label="bridge 25 done"></td><td class="n">B25</td><td>MIC12</td><td>(54,2) → (57,2)</td><td class="n">4</td></tr><tr><td><input type="checkbox" class="ck" data-k="b25" aria-label="bridge 26 done"></td><td class="n">B26</td><td>GND</td><td>(55,3) → (55,4)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b26" aria-label="bridge 27 done"></td><td class="n">B27</td><td>PTT_EXT</td><td>(57,8) → (56,8)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b27" aria-label="bridge 28 done"></td><td class="n">B28</td><td>AUDIO</td><td>(54,6) → (57,6)</td><td class="n">4</td></tr><tr><td><input type="checkbox" class="ck" data-k="b28" aria-label="bridge 29 done"></td><td class="n">B29</td><td>GND</td><td>(52,6) → (52,4)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b29" aria-label="bridge 30 done"></td><td class="n">B30</td><td>WIPER</td><td>(53,6) → (53,9)</td><td class="n">4</td></tr><tr><td><input type="checkbox" class="ck" data-k="b30" aria-label="bridge 31 done"></td><td class="n">B31</td><td>BIAS</td><td>(43,9) → (51,9)</td><td class="n">9</td></tr><tr><td><input type="checkbox" class="ck" data-k="b31" aria-label="bridge 32 done"></td><td class="n">B32</td><td>VB</td><td>(42,5) → (44,5)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b32" aria-label="bridge 33 done"></td><td class="n">B33</td><td>GND</td><td>(46,5) → (46,4)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b33" aria-label="bridge 34 done"></td><td class="n">B34</td><td>I2S_LRC</td><td>(6,22) → (6,21)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b34" aria-label="bridge 35 done"></td><td class="n">B35</td><td>I2S_BCLK</td><td>(7,22) → (7,21)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b35" aria-label="bridge 36 done"></td><td class="n">B36</td><td>I2S_DIN</td><td>(8,22) → (8,21)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b36" aria-label="bridge 37 done"></td><td class="n">B37</td><td>AMP_SD</td><td>(10,22) → (10,20)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b37" aria-label="bridge 38 done"></td><td class="n">B38</td><td>GND</td><td>(11,22) → (11,16)</td><td class="n">7</td></tr><tr><td><input type="checkbox" class="ck" data-k="b38" aria-label="bridge 39 done"></td><td class="n">B39</td><td>GND</td><td>(10,16) → (11,16)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b39" aria-label="bridge 40 done"></td><td class="n">B40</td><td>GND</td><td>(11,18) → (18,18)</td><td class="n">8</td></tr><tr><td><input type="checkbox" class="ck" data-k="b40" aria-label="bridge 41 done"></td><td class="n">B41</td><td>5V</td><td>(12,22) → (12,20) → (18,20)</td><td class="n">9</td></tr><tr><td><input type="checkbox" class="ck" data-k="b41" aria-label="bridge 42 done"></td><td class="n">B42</td><td>PTT_EXT</td><td>(25,35) → (25,37)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b42" aria-label="bridge 43 done"></td><td class="n">B43</td><td>N_PTT</td><td>(25,31) → (29,31)</td><td class="n">5</td></tr><tr><td><input type="checkbox" class="ck" data-k="b43" aria-label="bridge 44 done"></td><td class="n">B44</td><td>GND</td><td>(29,32) → (29,35)</td><td class="n">4</td></tr><tr><td><input type="checkbox" class="ck" data-k="b44" aria-label="bridge 45 done"></td><td class="n">B45</td><td>3V3</td><td>(27,27) → (33,27)</td><td class="n">7</td></tr><tr><td><input type="checkbox" class="ck" data-k="b45" aria-label="bridge 46 done"></td><td class="n">B46</td><td>LED_A</td><td>(31,31) → (31,32)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b46" aria-label="bridge 47 done"></td><td class="n">B47</td><td>LED_K</td><td>(33,31) → (33,33) → (31,33)</td><td class="n">5</td></tr><tr><td><input type="checkbox" class="ck" data-k="b47" aria-label="bridge 48 done"></td><td class="n">B48</td><td>GPIO4</td><td>(34,26) → (35,26)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b48" aria-label="bridge 49 done"></td><td class="n">B49</td><td>PIX_DIN</td><td>(35,30) → (36,30)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b49" aria-label="bridge 50 done"></td><td class="n">B50</td><td>GND</td><td>(36,32) → (36,35)</td><td class="n">4</td></tr><tr><td><input type="checkbox" class="ck" data-k="b50" aria-label="bridge 51 done"></td><td class="n">B51</td><td>5V</td><td>(36,26) → (36,27) → (37,27)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b51" aria-label="bridge 52 done"></td><td class="n">B52</td><td>PIX_VDD</td><td>(37,31) → (36,31)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b52" aria-label="bridge 53 done"></td><td class="n">B53</td><td>PIX_VDD</td><td>(37,31) → (37,32)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b53" aria-label="bridge 54 done"></td><td class="n">B54</td><td>GND</td><td>(37,33) → (37,35)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b54" aria-label="bridge 55 done"></td><td class="n">B55</td><td>GND</td><td>(27,35) → (37,35)</td><td class="n">11</td></tr><tr><td><input type="checkbox" class="ck" data-k="b55" aria-label="bridge 56 done"></td><td class="n">B56</td><td>RO_5V</td><td>(43,26) → (44,26)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b56" aria-label="bridge 57 done"></td><td class="n">B57</td><td>RX_3V</td><td>(38,26) → (39,26) → (39,27)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b57" aria-label="bridge 58 done"></td><td class="n">B58</td><td>GND</td><td>(39,31) → (39,33)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b58" aria-label="bridge 59 done"></td><td class="n">B59</td><td>DE</td><td>(44,27) → (44,28) → (42,28)</td><td class="n">4</td></tr><tr><td><input type="checkbox" class="ck" data-k="b59" aria-label="bridge 60 done"></td><td class="n">B60</td><td>GND</td><td>(42,31) → (42,33)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b60" aria-label="bridge 61 done"></td><td class="n">B61</td><td>DI</td><td>(44,29) → (44,30)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b61" aria-label="bridge 62 done"></td><td class="n">B62</td><td>GND</td><td>(47,29) → (47,33)</td><td class="n">5</td></tr><tr><td><input type="checkbox" class="ck" data-k="b62" aria-label="bridge 63 done"></td><td class="n">B63</td><td>GND</td><td>(39,33) → (53,33)</td><td class="n">15</td></tr><tr><td><input type="checkbox" class="ck" data-k="b63" aria-label="bridge 64 done"></td><td class="n">B64</td><td>5V</td><td>(47,26) → (48,26) → (48,25)</td><td class="n">3</td></tr><tr><td><input type="checkbox" class="ck" data-k="b64" aria-label="bridge 65 done"></td><td class="n">B65</td><td>B</td><td>(47,27) → (48,27)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b65" aria-label="bridge 66 done"></td><td class="n">B66</td><td>A</td><td>(47,28) → (48,28)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b66" aria-label="bridge 67 done"></td><td class="n">B67</td><td>A</td><td>(49,22) → (57,22)</td><td class="n">9</td></tr><tr><td><input type="checkbox" class="ck" data-k="b67" aria-label="bridge 68 done"></td><td class="n">B68</td><td>B</td><td>(49,24) → (57,24)</td><td class="n">9</td></tr><tr><td><input type="checkbox" class="ck" data-k="b68" aria-label="bridge 69 done"></td><td class="n">B69</td><td>BUS_G</td><td>(53,26) → (57,26)</td><td class="n">5</td></tr><tr><td><input type="checkbox" class="ck" data-k="b69" aria-label="bridge 70 done"></td><td class="n">B70</td><td>JP1_2</td><td>(51,23) → (52,23)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b70" aria-label="bridge 71 done"></td><td class="n">B71</td><td>JP2A</td><td>(50,21) → (51,21)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b71" aria-label="bridge 72 done"></td><td class="n">B72</td><td>5V</td><td>(52,21) → (53,21)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b72" aria-label="bridge 73 done"></td><td class="n">B73</td><td>JP2B</td><td>(50,25) → (51,25)</td><td class="n">2</td></tr><tr><td><input type="checkbox" class="ck" data-k="b73" aria-label="bridge 74 done"></td><td class="n">B74</td><td>GND</td><td>(52,25) → (52,33)</td><td class="n">9</td></tr><tr><td><input type="checkbox" class="ck" data-k="b74" aria-label="bridge 75 done"></td><td class="n">B75</td><td>GND</td><td>(53,30) → (53,33)</td><td class="n">4</td></tr></tbody></table></div></div>
+<div><h2>Parts and holes</h2><div class="scroll"><table class="stack"><thead><tr><th>✓</th><th>Ref</th><th>Value</th><th>Role</th><th>Pins (x,y)</th></tr></thead><tbody><tr><td><input type="checkbox" class="ck" data-k="pJ1" aria-label="J1 fitted"></td><td>J1</td><td>2-pin 5.08</td><td>12 V DC input</td><td>+12V(2,4), GND(2,6)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pF1" aria-label="F1 fitted"></td><td>F1</td><td>PTC 1 A</td><td>Resettable fuse (or 1 A fuse)</td><td>1(4,4), 2(6,4)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pD1" aria-label="D1 fitted"></td><td>D1</td><td>1N5822</td><td>Reverse-polarity Schottky 3 A (THT for SS34)</td><td>A(7,4), K(11,4)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC10" aria-label="C10 fitted"></td><td>C10</td><td>470µF 25V</td><td>Input bulk</td><td>+(13,4), -(13,6)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC11" aria-label="C11 fitted"></td><td>C11</td><td>100nF</td><td>Input decoupling</td><td>1(15,4), 2(15,6)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pD2" aria-label="D2 fitted"></td><td>D2</td><td>P6KE15A</td><td>TVS 15 V (THT for SMBJ15A), band to +12V</td><td>A(17,6), K(17,4)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pU1" aria-label="U1 fitted"></td><td>U1</td><td>MP1584EN buck</td><td>Buck 12 V -&gt; 5.10 V (set before load!)</td><td>IN+(8,10), IN-(8,14), OUT+(16,10), OUT-(16,14)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pU2" aria-label="U2 fitted"></td><td>U2</td><td>ESP32-C3 SuperMini</td><td>MCU on 2 x 8 female headers, USB-C to board top edge</td><td>GPIO5(26,3), GPIO6(26,4), GPIO7(26,5), GPIO8(26,6), GPIO9(26,7), GPIO10(26,8), GPIO20(26,9), GPIO21(26,10), 5V(32,3), GND(32,4), 3V3(32,5), GPIO4(32,6), GPIO3(32,7), GPIO2(32,8), GPIO1(32,9), GPIO0(32,10)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC30" aria-label="C30 fitted"></td><td>C30</td><td>100µF 10V</td><td>C3 5 V bulk</td><td>+(34,3), -(34,4)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pD3" aria-label="D3 fitted"></td><td>D3</td><td>1N5819</td><td>Blocks USB VBUS &lt;-&gt; 5 V rail (THT for SS14)</td><td>A(39,3), K(35,3)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR1" aria-label="R1 fitted"></td><td>R1</td><td>100R</td><td>Mic 12 V supply filter</td><td>1(50,2), 2(54,2)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC50" aria-label="C50 fitted"></td><td>C50</td><td>220µF 25V</td><td>Mic 12 V filter cap</td><td>+(55,2), -(55,3)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pJ5" aria-label="J5 fitted"></td><td>J5</td><td>4-pin 5.08</td><td>MIC + PTT box cable: 1 +12V, 2 GND (shield), 3 AUDIO, 4 PTT</td><td>1 +12V(57,2), 2 GND(57,4), 3 AUDIO(57,6), 4 PTT(57,8)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pVR1" aria-label="VR1 fitted"></td><td>VR1</td><td>10k trimmer</td><td>Mic level (set: 0.25-0.3 V AC at GPIO0)</td><td>1(54,6), W(53,6), 3(52,6)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC1" aria-label="C1 fitted"></td><td>C1</td><td>100nF</td><td>Mic coupling, X7R/film &gt;=16 V (94 Hz HPF)</td><td>1(53,9), 2(51,9)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR2" aria-label="R2 fitted"></td><td>R2</td><td>100R</td><td>Bias supply filter</td><td>1(38,5), 2(42,5)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC52" aria-label="C52 fitted"></td><td>C52</td><td>47µF</td><td>Bias supply filter cap</td><td>+(43,5), -(43,4)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR3" aria-label="R3 fitted"></td><td>R3</td><td>47k</td><td>Bias divider top</td><td>1(44,5), 2(44,9)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR4" aria-label="R4 fitted"></td><td>R4</td><td>27k</td><td>Bias divider bottom (~1.2 V)</td><td>1(46,9), 2(46,5)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR5" aria-label="R5 fitted"></td><td>R5</td><td>4.7k</td><td>ADC series / pin protection</td><td>1(43,9), 2(39,9)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC53" aria-label="C53 fitted"></td><td>C53</td><td>4.7nF</td><td>Anti-alias (7.2 kHz) at GPIO0</td><td>1(37,10), 2(37,11)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pU3" aria-label="U3 fitted"></td><td>U3</td><td>MAX98357A breakout</td><td>I2S amp on 7-pin female header; GAIN open = 9 dB</td><td>LRC(6,22), BCLK(7,22), DIN(8,22), GAIN(9,22), SD(10,22), GND(11,22), VIN(12,22)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR10" aria-label="R10 fitted"></td><td>R10</td><td>10k</td><td>SD pull-down: amp OFF during boot (no pop)</td><td>1(10,20), 2(10,16)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC20" aria-label="C20 fitted"></td><td>C20</td><td>1000µF 10V</td><td>Amp bulk, at VIN</td><td>+(14,20), -(14,18)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC21" aria-label="C21 fitted"></td><td>C21</td><td>100nF</td><td>Amp decoupling</td><td>1(17,20), 2(17,18)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pJ2" aria-label="J2 fitted"></td><td>J2</td><td>2-pin 5.08</td><td>Speaker 4-8 ohm 3-5 W (never to GND)</td><td>SPK+(2,30), SPK-(2,32)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR21" aria-label="R21 fitted"></td><td>R21</td><td>1k</td><td>PTT series (ESD / cable)</td><td>1(25,31), 2(25,35)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR20" aria-label="R20 fitted"></td><td>R20</td><td>10k</td><td>PTT pull-up</td><td>1(27,27), 2(27,31)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC60" aria-label="C60 fitted"></td><td>C60</td><td>100nF</td><td>PTT debounce</td><td>1(29,31), 2(29,32)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR22" aria-label="R22 fitted"></td><td>R22</td><td>470R</td><td>MIC-LIVE LED resistor</td><td>1(31,27), 2(31,31)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pLED1" aria-label="LED1 fitted"></td><td>LED1</td><td>Red 5 mm</td><td>MIC LIVE (active-low on GPIO2)</td><td>A(31,32), K(31,33)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR23" aria-label="R23 fitted"></td><td>R23</td><td>10k</td><td>GPIO2 pull-up (strap pin stays HIGH)</td><td>1(33,27), 2(33,31)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR24" aria-label="R24 fitted"></td><td>R24</td><td>330R</td><td>WS2812 data series</td><td>1(35,26), 2(35,30)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pLED2" aria-label="LED2 fitted"></td><td>LED2</td><td>WS2812B breakout</td><td>Status pixel (check pin labels on your breakout)</td><td>DIN(36,30), VDD(36,31), GND(36,32)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pD4" aria-label="D4 fitted"></td><td>D4</td><td>1N4148</td><td>Drops WS2812 VDD to ~4.3 V so 3.3 V data is valid</td><td>A(37,27), K(37,31)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC61" aria-label="C61 fitted"></td><td>C61</td><td>100nF</td><td>WS2812 decoupling</td><td>1(37,32), 2(37,33)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pU4" aria-label="U4 fitted"></td><td>U4</td><td>MAX485 DIP-8</td><td>RS485 transceiver in DIP-8 socket, notch up</td><td>1 RO(44,26), 2 /RE(44,27), 3 DE(44,28), 4 DI(44,29), 5 GND(47,29), 6 A(47,28), 7 B(47,27), 8 VCC(47,26)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR30" aria-label="R30 fitted"></td><td>R30</td><td>2.2k</td><td>RO divider top (5 V -&gt; 3.0 V)</td><td>1(43,26), 2(39,26)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR31" aria-label="R31 fitted"></td><td>R31</td><td>3.3k</td><td>RO divider bottom</td><td>1(39,27), 2(39,31)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR32" aria-label="R32 fitted"></td><td>R32</td><td>10k</td><td>DE pull-down: receive mode at boot</td><td>1(42,28), 2(42,31)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pJ6" aria-label="J6 fitted"></td><td>J6</td><td>3-pin 5.08</td><td>RS485 BUS IN</td><td>A(57,22), B(57,24), G(57,26)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pJ7" aria-label="J7 fitted"></td><td>J7</td><td>3-pin 5.08</td><td>RS485 BUS OUT (parallel to J6)</td><td>A(57,30), B(57,32), G(57,34)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pJP1" aria-label="JP1 fitted"></td><td>JP1</td><td>2-pin + jumper</td><td>TERM: fit ONLY on the two end units</td><td>1(51,22), 2(51,23)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR33" aria-label="R33 fitted"></td><td>R33</td><td>120R</td><td>Termination</td><td>1(52,23), 2(52,24)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR34" aria-label="R34 fitted"></td><td>R34</td><td>560R</td><td>Fail-safe bias A -&gt; 5V (master only)</td><td>1(50,22), 2(50,21)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pJP2A" aria-label="JP2A fitted"></td><td>JP2A</td><td>2-pin + jumper</td><td>BIAS A: fit ONLY on the master</td><td>1(51,21), 2(52,21)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR35" aria-label="R35 fitted"></td><td>R35</td><td>560R</td><td>Fail-safe bias B -&gt; GND (master only)</td><td>1(50,24), 2(50,25)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pJP2B" aria-label="JP2B fitted"></td><td>JP2B</td><td>2-pin + jumper</td><td>BIAS B: fit ONLY on the master</td><td>1(51,25), 2(52,25)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pR36" aria-label="R36 fitted"></td><td>R36</td><td>100R 1/2W</td><td>Bus G to local GND (limits ground-loop current)</td><td>1(53,26), 2(53,30)</td></tr><tr><td><input type="checkbox" class="ck" data-k="pC40" aria-label="C40 fitted"></td><td>C40</td><td>100nF</td><td>Decoupling, solder side, straight across U4 pin 8 and pin 5</td><td>solder side, U4 pins 8 &amp; 5</td></tr></tbody></table></div></div>
+</div></section>
+<footer class="band hint" style="padding-top:0"><div class="wrap">Generated by hardware/zero_pcb/gen_zero_pcb.py, which holds the layout and runs the net check. Edit the script, not this page.</div></footer>
+<script>
+{
+const ft=document.getElementById('ft'),fb=document.getElementById('fb'),vt=document.getElementById('vt'),vb=document.getElementById('vb');
+const show=b=>{ft.classList.toggle('hidden',b);fb.classList.toggle('hidden',!b);vt.setAttribute('aria-pressed',!b);vb.setAttribute('aria-pressed',b)};
+vt.addEventListener('click',()=>show(false));vb.addEventListener('click',()=>show(true));
+const hi=(i,on)=>{for(const id of ['w'+i,'w'+i+'m']){const g=document.getElementById(id);if(g)g.classList.toggle('hi',on)}const r=document.querySelector('#tw tr[data-i="'+i+'"]');if(r)r.classList.toggle('hi',on)};
+document.querySelectorAll('.w').forEach(g=>{g.addEventListener('mouseenter',()=>hi(g.dataset.i,true));g.addEventListener('mouseleave',()=>hi(g.dataset.i,false))});
+document.querySelectorAll('#tw tbody tr').forEach(r=>{r.addEventListener('mouseenter',()=>hi(r.dataset.i,true));r.addEventListener('mouseleave',()=>hi(r.dataset.i,false))});
+let st={};try{st=JSON.parse(localStorage.getItem('stws-zero-pcb')||'{}')}catch(e){}
+document.querySelectorAll('.ck').forEach(c=>{c.checked=!!st[c.dataset.k];c.closest('tr').classList.toggle('done',c.checked);
+c.addEventListener('change',()=>{st[c.dataset.k]=c.checked;c.closest('tr').classList.toggle('done',c.checked);try{localStorage.setItem('stws-zero-pcb',JSON.stringify(st))}catch(e){}})});
+}
+</script>
+</body></html>

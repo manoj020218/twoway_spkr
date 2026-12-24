@@ -1,0 +1,26 @@
+** Drc report for node_rev1.kicad_pcb **
+** Created on 2026-12-24T19:25:36 **
+** Report includes: Errors, Warnings **
+
+** Found 2 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(46.0000 mm, 112.0000 mm): Segment on Edge.Cuts
+    @(39.8900 mm, 43.3900 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(46.0000 mm, 112.0000 mm): Segment on Edge.Cuts
+    @(46.4000 mm, 61.6000 mm): Polygon of U1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
