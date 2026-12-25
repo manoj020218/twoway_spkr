@@ -1,0 +1,53 @@
+﻿Jenix JNX-2WS-N_rev1 - BOM for assembly (per board). Part rule: EXACT PART = no substitution without asking Jenix; SPEC MUST MATCH = any brand meeting every value in the note; GENERIC = any brand.
+"General: resistors 1206 1% 1/4 W, MLCC X7R unless noted. DNP = do not place. Polarity (diodes, LEDs, electrolytics, ICs) as on the silkscreen. RS485 parts only for the RS485 variant."
+
+Item,Designators,Qty,Value,Package,Mount,Part rule,Spec / note for the assembler,Example part,Fit
+1,"C2, C4, C6, C8, C9, C10, C15, C20",8,100nF,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,SMT,GENERIC,MLCC 100 nF 1206 X7R 50 V.,,Fit
+2,"C7, C12, C14, C17",4,1uF,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,SMT,GENERIC,MLCC 1 uF 1206 X7R 25 V or higher.,,Fit
+3,C16,1,220pF,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,SMT,SPEC MUST MATCH,"MLCC 220 pF 1206, C0G / NP0 (audio filter).",,Fit
+4,C18,1,4.7nF,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,SMT,SPEC MUST MATCH,"MLCC 4.7 nF 1206, C0G / NP0 preferred, X7R accepted (audio filter).",,Fit
+5,C19,1,10uF,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,SMT,SPEC MUST MATCH,"MLCC 10 uF 1206, X5R or X7R, 16 V or higher.",,Fit
+6,"D1, D2, D4",3,SS34,D_SMA_Handsoldering,SMT,SPEC MUST MATCH,"Schottky 3 A 40 V, SMA, cathode band as on silkscreen.",SS34,Fit
+7,D3,1,SMBJ26A,D_SMB_Handsoldering,SMT,EXACT PART,"TVS unidirectional 26 V standoff, SMB, cathode band as on silkscreen.",SMBJ26A,Fit
+8,D7,1,SM712,SOT-23,SMT,EXACT PART,"SM712 asymmetric RS485 TVS (-7 / +12 V), SOT-23, pin 3 = common. Not a generic SOT-23 TVS / ESD diode.",Semtech SM712.TCT,Fit
+9,D8,1,GREEN 1206 (RS485 RX),LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder,SMT,SPEC MUST MATCH,"LED GREEN 1206 (RS485 RX), 565-575 nm (yellow-green), Vf about 2.0-2.2 V. NOT 520-525 nm bright green (Vf about 3 V, too dim at 3.3 V). Cathode mark as on silkscreen.",,Fit
+10,D9,1,RED 1206 (RS485 TX),LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder,SMT,SPEC MUST MATCH,"LED RED 1206 (RS485 TX), 620-630 nm, Vf about 2.0 V. Cathode mark as on silkscreen.",,Fit
+11,"F2, F3",2,PTC 1206 50mA,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,SMT,SPEC MUST MATCH,"Resettable PTC fuse 1206, hold 0.05 A, Vmax at least 30 V (the bus +V may be wired to A/B by mistake). Confirm Vmax with the supplier before buying.",,Fit
+12,L1,1,33uH 3A (12x12),L_12x12mm_H6mm,SMT,SPEC MUST MATCH,"Power inductor 33 uH, saturation current at least 3 A, shielded, 12 x 12 mm SMD.",,Fit
+13,R1,1,150k,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 150k 1206, 1%, 1/4 W.",,Fit
+14,"R2, R3, R4, R5, R6, R9, R15, R24",8,10k,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 10k 1206, 1%, 1/4 W.",,Fit
+15,"R7, R8",2,470,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 470 1206, 1%, 1/4 W.",,Fit
+16,"R10, R20, R21, R26, R27",5,1k,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 1k 1206, 1%, 1/4 W.",,Fit
+17,"R11, R12, R13, R14, R16",5,100,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 100 1206, 1%, 1/4 W.",,Fit
+18,R17,1,2.2k,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 2.2k 1206, 1%, 1/4 W.",,Fit
+19,"R18, R22",2,100k,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 100k 1206, 1%, 1/4 W.",,Fit
+20,R19,1,220k,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 220k 1206, 1%, 1/4 W.",,Fit
+21,R23,1,62k,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 62k 1206, 1%, 1/4 W.",,Fit
+22,R25,1,120,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,SMT,GENERIC,"Resistor 120 R 1206 1% (terminator, used with jumper JP1).",,Fit
+23,U1,1,ESP32-C3-WROOM-02 (4MB),ESP32-C3-WROOM-02_NoVias,SMT,EXACT PART,"ESP32-C3-WROOM-02 with PCB antenna, 4 MB flash. Not the -02U (IPEX) version. Supplied blank: Jenix flashes the firmware after assembly. Keep the antenna end free of metal.",Espressif ESP32-C3-WROOM-02-N4,Fit
+24,U2,1,LM2596S-5.0,TO-263-5_TabPin3,SMT,EXACT PART,"Buck regulator 5.0 V FIXED version (not ADJ), TO-263-5, input up to 40 V.",LM2596S-5.0 (TI / onsemi),Fit
+25,U3,1,AMS1117-3.3,SOT-223-3_TabPin2,SMT,SPEC MUST MATCH,"3.3 V FIXED LDO, SOT-223, 1 A.",AMS1117-3.3,Fit
+26,U4,1,74AHCT125,SOIC-14_3.9x8.7mm_P1.27mm,SMT,EXACT PART,"74AHCT125 quad buffer, SOIC-14, 5 V supply with TTL inputs (3.3 V to 5 V level shift). Must be AHCT or HCT: AHC / HC / LVC parts do not shift the level.",SN74AHCT125DR or 74AHCT125D,Fit
+27,U5,1,NS4168,SOIC-8-1EP_HandSolderEP,SMT,EXACT PART,"NS4168 I2S class-D amplifier, eSOP-8 with exposed pad. The exposed pad MUST be soldered to the board (there is a hole under it for soldering from the back).",Nsiway NS4168,Fit
+28,U6,1,MCP6002,SOIC-8_3.9x4.9mm_P1.27mm,SMT,SPEC MUST MATCH,"Dual op-amp, rail-to-rail in/out, 1.8-6 V, SOIC-8, MCP6002 pinout.",MCP6002-I/SN,Fit
+29,U7,1,SP3485 / MAX3485,SOIC-8_3.9x4.9mm_P1.27mm,SMT,EXACT PART,"3.3 V RS485 transceiver, SOIC-8. Do NOT fit MAX485 / SP485 (5 V parts): they do not work at 3.3 V.",SP3485EN-L/TR or MAX3485ESA+,Fit
+30,C1,1,470uF 50V 105C,CP_Radial_D10.0mm_P5.00mm,THT,SPEC MUST MATCH,"Aluminium electrolytic 470 uF, 50 V or higher, 105 C, D10 mm, pitch 5 mm.",,Fit
+31,C3,1,220uF 16V 105C low-ESR,CP_Radial_D8.0mm_P3.50mm,THT,SPEC MUST MATCH,"Aluminium electrolytic 220 uF 16 V, LOW-ESR, 105 C, D8 mm, pitch 3.5 mm (buck output).",,Fit
+32,C5,1,22uF 16V,CP_Radial_D5.0mm_P2.00mm,THT,SPEC MUST MATCH,"Aluminium electrolytic 22 uF 16 V or higher, 105 C, D5 mm, pitch 2.0 mm.",,Fit
+33,C11,1,100uF 16V,CP_Radial_D6.3mm_P2.50mm,THT,SPEC MUST MATCH,"Aluminium electrolytic 100 uF 16 V or higher, 105 C, D6.3 mm, pitch 2.5 mm.",,Fit
+34,C13,1,47uF 16V,CP_Radial_D5.0mm_P2.00mm,THT,SPEC MUST MATCH,"Aluminium electrolytic 47 uF 16 V or higher, 105 C, D5 mm, pitch 2.0 mm.",,Fit
+35,D5,1,GREEN 5mm (status),LED_D5.0mm,THT,GENERIC,"LED 5 mm THT, GREEN diffused (status).",,Fit
+36,D6,1,RED 5mm (MIC LIVE),LED_D5.0mm,THT,GENERIC,"LED 5 mm THT, RED diffused (MIC LIVE).",,Fit
+37,F1,1,PTC 0.75A 60V,PTC_Radial_P5.08mm,THT,SPEC MUST MATCH,"PTC resettable fuse, radial 5.08 mm, hold 0.75 A, Vmax 60 V (input up to 28 V).",,Fit
+38,J1,1,BUS IN (A B +V GND),"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",THT,SPEC MUST MATCH,"Screw terminal 4 pin, 5.08 mm pitch (KF128 / MKDS 1.5 equivalent), wire entry to the board edge. Pluggable 5.08 terminal accepted if the footprint matches.",,Fit
+39,J2,1,BUS OUT (A B +V GND),"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",THT,SPEC MUST MATCH,"Screw terminal 4 pin, 5.08 mm pitch (KF128 / MKDS 1.5 equivalent), wire entry to the board edge. Pluggable 5.08 terminal accepted if the footprint matches.",,Fit
+40,J3,1,DC 12V (2.1 mm jack),BarrelJack_Horizontal,THT,SPEC MUST MATCH,"DC jack 2.1 mm, centre pin positive, horizontal THT (DC-005 style, BarrelJack_Horizontal footprint).",,Fit
+41,J4,1,SPEAKER 4-8 ohm 3W,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT,SPEC MUST MATCH,"Screw terminal 2 pin, 5.08 mm pitch (speaker).",,Fit
+42,J5,1,RESET (EN / GND),PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,"2.54 mm male pin header, straight (programming / service).",,Fit
+43,J6,1,PROG (USB-TTL),PinHeader_1x04_P2.54mm_Vertical,THT,GENERIC,"2.54 mm male pin header, straight (programming / service).",,Fit
+44,J8,1,BOOT (IO9 / GND),PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,"2.54 mm male pin header, straight (programming / service).",,Fit
+45,J9,1,REMOTE PTT,PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,2.54 mm male pin header 1x2 (remote PTT).,,Fit
+46,J10,1,"MIC (electret, + / GND)",PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,2.54 mm male pin header 1x2 (electret mic lead).,,Fit
+47,JP1,1,TERM (last node only),PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,2.54 mm header 1x2 + one jumper shunt supplied loose (fitted only on the last node of the bus).,,Fit
+48,JP3,1,PWR LINK,PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,"2.54 mm header 1x2 + one jumper shunt supplied loose (power link, set per site).",,Fit
+49,SW1,1,PTT 12x12,SW_PUSH-12mm,THT,SPEC MUST MATCH,"Tactile switch 12 x 12 mm THT, 4 pin (PTT), with cap.",,Fit

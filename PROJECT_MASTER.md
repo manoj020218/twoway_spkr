@@ -408,7 +408,8 @@ The v1 zero PCB (SuperMini, MAX98357A module, CCTV mic) is dropped. The v2 parts
 modules/ICs, so go straight to a KiCad node PCB (same script flow as the SmartCall receiver).
 - [x] P1.1 Schematic (sections 3–4), ERC clean (2026-12-24, `hardware/node_pcb/make_schematic.py`)
 - [ ] P1.2 RS485 3.3 V bus block (`RS485_3V3_BUS`) in `Jenix_Blocks.kicad_blocks`
-- [x] P1.3 PCB layout 94 × 72 mm, antenna over the edge, routed, DRC clean, fab files: `hardware/node_pcb/node_rev1/fab/JNX-2WS-N_rev1_gerber.zip` (2026-12-24)
+- [x] P1.3 PCB layout 94 × 72 mm, antenna over the edge, routed, DRC clean, fab files: `hardware/node_pcb/node_rev1/fab/JNX-2WS-N_rev1_gerber.zip` (2026-12-24); BOM + CPL for the SMT assembler in the same folder (`python hardware/node_pcb/make_bom.py`,
+  column "Part rule": EXACT PART / SPEC MUST MATCH / GENERIC; edit notes in make_bom.py)
 - [ ] P1.4 Build 3 boards by hand
 - [ ] P1.5 Bring-up: power (bus and local), flash, tone, mic meter, PTT/LEDs, RS485 echo at 250 k and 500 k
 - [ ] P1.6 Boot check: 20 power cycles, no pop, no bus traffic at boot
