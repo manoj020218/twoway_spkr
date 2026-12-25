@@ -15,3 +15,4 @@ hardware/**/place.rpt
 hardware/**/finish_*.json
 hardware/**/fab/gerber/
 __pycache__/
+hardware/**/*_run*.kicad_pcb

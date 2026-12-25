@@ -84,14 +84,18 @@ def main():
             # end the job AND write the SES. The optimizer pass is off: it costs most of the time, gains little.
             jt = max(60, int(os.environ.get("ROUTE_TIMEOUT", "300")) - 40)
             p = subprocess.Popen(["java", "-Xmx3g", "-jar", str(JAR), "-de", str(one), "-do", str(ses_try),
-                                  "--router.max_passes=200", "--router.optimizer.enabled=false",
+                                  "--router.max_passes=200", f"--router.optimizer.enabled={os.environ.get('ROUTE_OPTIMIZE', '0') == '1'}".lower(),
                                   f"--router.job_timeout=00:{jt // 60:02d}:{jt % 60:02d}", "--gui.enabled=false"],
                                  stdout=lf, stderr=subprocess.STDOUT)
             try:
                 p.wait(timeout=int(os.environ.get("ROUTE_TIMEOUT", "300")))
             except subprocess.TimeoutExpired:
                 subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
-                p.wait()
+                try:
+                    p.wait(timeout=30)
+                except subprocess.TimeoutExpired:     # 2026-12-25: a hung java survived taskkill /T for 10 h
+                    p.kill()
+                    p.wait(timeout=30)
         log = subprocess.CompletedProcess([], 0, logf.read_text(encoding="utf-8", errors="replace"), "")
         logf.unlink()
         if not ses_try.exists():
@@ -113,6 +117,7 @@ def main():
         score = (errors + on_top, opened, length)
         print(f"run {run}: {opened} open connections, {errors} copper errors, {on_top} top tracks, length {length:.0f} mm",
               flush=True)
+        pcb.with_name(f"{pcb.stem}_run{run}.kicad_pcb").write_bytes(pcb.read_bytes())   # keep every run to pick by hand
         if best is None or score < best[0]:
             best = (score, pcb.read_bytes(), log.stdout + log.stderr, ses_try.read_bytes())
         rpt.unlink()

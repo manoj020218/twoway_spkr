@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "D:\\IOT Device\\Smart Classroom Speaker\\Smart Two Way Speaker\\hardware\\node_pcb\\node_rev1\\node_rev1.kicad_sch")
-		(date "2026-12-24T18:08:32")
+		(date "2026-12-24T19:50:22")
 		(tool "Eeschema 10.0.4")
 		(sheet
 			(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "87a2b05e-5b1a-49dc-8880-516de3f40761")
+			(tstamps "cb944138-e34e-455f-9bfd-d5d9d32ec76c")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dfbcc2fd-70f1-416a-a475-62262b44701f")
+			(tstamps "c1b60ae0-3d5d-479a-a384-e8fc14f4be9b")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fa458557-5517-4090-8955-04766bf69852")
+			(tstamps "0eb0dfa6-b7cd-4b35-bbf4-653b91158420")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a19306c9-7bfc-4080-99a3-39c0957070da")
+			(tstamps "1e9dc801-339b-4e8f-a083-00f2f37a79b8")
 			(units
 				(unit
 					(name "A")
@@ -309,7 +309,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5feacec4-b559-4259-a987-ae558cda6e4b")
+			(tstamps "93f1fc3b-25f6-43a5-a64b-714d41291896")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "87429aa4-372f-4842-bb8d-67f5468cc34e")
+			(tstamps "61ef76ff-5fa6-4009-943b-e07fa5adf99b")
 			(units
 				(unit
 					(name "A")
@@ -417,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "749f67c2-07d6-47c2-b79a-ef5dd3780b25")
+			(tstamps "4143c8d1-61db-46ee-b52d-e22fdc928886")
 			(units
 				(unit
 					(name "A")
@@ -471,7 +471,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "001230a4-9003-4458-b087-e49cae0324a0")
+			(tstamps "98b547d1-b76f-460b-8164-f0621430d0c3")
 			(units
 				(unit
 					(name "A")
@@ -525,7 +525,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1701db89-84c8-4cc2-9f99-fcdf2b302b4b")
+			(tstamps "5926a8cd-728b-4238-b847-99c045553132")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "949b18bd-30c4-4358-a851-b02155705fb0")
+			(tstamps "6544e993-4378-45a2-973b-ba0f21b2bf15")
 			(units
 				(unit
 					(name "A")
@@ -633,7 +633,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5e2aa1a1-97ee-4eeb-8c70-fc2393ce0d50")
+			(tstamps "d931fb5e-3a21-484a-87e4-41cb1d4e6256")
 			(units
 				(unit
 					(name "A")
@@ -687,7 +687,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9e1a666d-67d6-4afd-bbe6-f364d67951ee")
+			(tstamps "bd7ff97b-b262-44e6-ba87-6f1edd73534e")
 			(units
 				(unit
 					(name "A")
@@ -741,7 +741,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "78c9bdc9-3ab1-47e5-bf0b-21e698a26f6b")
+			(tstamps "ec316c0a-618b-4ba2-8749-8849848544bc")
 			(units
 				(unit
 					(name "A")
@@ -795,7 +795,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6ea875aa-12d5-40b2-acf2-463c3ef9568a")
+			(tstamps "bb416ac9-350a-474f-b87e-f445502a2213")
 			(units
 				(unit
 					(name "A")
@@ -849,7 +849,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d60a2b45-e0c6-4654-9bf7-dc52c7dbbf92")
+			(tstamps "114d90aa-f232-4029-857f-37fddef7b68f")
 			(units
 				(unit
 					(name "A")
@@ -903,7 +903,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fd808c3d-c8ff-4c62-9084-5a2fb0d5d574")
+			(tstamps "db8b69ec-cea3-4569-88f7-16bf887b9d00")
 			(units
 				(unit
 					(name "A")
@@ -957,7 +957,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8bc914a3-6c88-49d4-8568-cea55b44a8a5")
+			(tstamps "116ab547-4ccb-46b4-a8a2-543de2f7828e")
 			(units
 				(unit
 					(name "A")
@@ -1011,7 +1011,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3c65e348-e81c-4690-92a6-96aaae2bbc1f")
+			(tstamps "1c6063e0-c4e8-4628-972a-b21e5a8527eb")
 			(units
 				(unit
 					(name "A")
@@ -1065,7 +1065,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "10286da3-6e4c-40c0-a258-d4f051a05349")
+			(tstamps "392e98ac-ef9e-4547-b956-a16908f588a7")
 			(units
 				(unit
 					(name "A")
@@ -1119,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "705dc466-0386-4b68-ae3e-7a1158c9bc0e")
+			(tstamps "057774bd-05d7-4265-82a7-a6076da5c459")
 			(units
 				(unit
 					(name "A")
@@ -1173,7 +1173,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "964e4925-0710-4f9f-a0d7-79f0197fbd8b")
+			(tstamps "fee66870-b750-433d-b0e5-161e6e3ff8bf")
 			(units
 				(unit
 					(name "A")
@@ -1227,7 +1227,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f9aaaa25-01cf-488a-8df4-ac7c6b8ea5b1")
+			(tstamps "99c6f104-f4e5-42ef-8cc7-67dc6d3f0c68")
 			(units
 				(unit
 					(name "A")
@@ -1281,7 +1281,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7b6830ee-264d-4656-97e0-a31460858366")
+			(tstamps "7d510441-307c-4791-86fe-82a07ca342d5")
 			(units
 				(unit
 					(name "A")
@@ -1335,7 +1335,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f5306d99-7bd2-4701-9d97-0d0864a814b8")
+			(tstamps "c20fc60a-e583-4ed6-bbef-1cce728921bd")
 			(units
 				(unit
 					(name "A")
@@ -1389,7 +1389,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b5e4c2a2-16d6-4982-a62a-8efa7bdbfde0")
+			(tstamps "801d0d5c-3f06-4d7a-89ec-029d7828a700")
 			(units
 				(unit
 					(name "A")
@@ -1443,7 +1443,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0b4abf69-ec60-4e48-82cd-9f91fab9c147")
+			(tstamps "dd7b0a77-90a8-489d-8273-9c0a7509e974")
 			(units
 				(unit
 					(name "A")
@@ -1489,7 +1489,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5ab54255-1d3b-4f54-a7fd-fbdbe6ef9ba3")
+			(tstamps "2508c63f-3e2b-4d93-80e9-e3724d02d289")
 			(units
 				(unit
 					(name "A")
@@ -1502,6 +1502,114 @@
 						)
 						(pin
 							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D8")
+			(value "GREEN 1206 (RS485 RX)")
+			(footprint "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "node_rev1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "node_rev1.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bc946da5-41d7-47e9-93ca-fd2f0d50d265")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D9")
+			(value "RED 1206 (RS485 TX)")
+			(footprint "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "node_rev1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "node_rev1.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f31b97b5-9143-4769-96ca-4f937e720802")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -1546,7 +1654,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "86802163-b62a-4676-98fb-dac25afbeeaf")
+			(tstamps "c7ce93d0-4709-4e6f-aa6d-4eee4b47809e")
 			(units
 				(unit
 					(name "A")
@@ -1600,7 +1708,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "489fbc14-20f3-4b78-b56f-7cf0f630329e")
+			(tstamps "86f8d1b8-9c27-4b72-af41-067a9265e20e")
 			(units
 				(unit
 					(name "A")
@@ -1654,7 +1762,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "94a4d4eb-aaa3-4079-817f-4c822dd80ac1")
+			(tstamps "26359122-92d3-4b48-9aa2-0dc776205ec9")
 			(units
 				(unit
 					(name "A")
@@ -1711,7 +1819,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a33b42fc-1b0f-4378-a0aa-dbfa8bcb0216")
+			(tstamps "2e467665-3c89-4e17-9d78-83d372aeb9f6")
 			(units
 				(unit
 					(name "A")
@@ -1761,7 +1869,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c58327f8-81d6-464a-a05b-1fa8e559c011")
+			(tstamps "3b982387-e6ad-435d-b7e7-53e7621a6056")
 			(units
 				(unit
 					(name "A")
@@ -1811,7 +1919,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bd8f30af-d7f1-4ee0-a441-e4dec58b2c59")
+			(tstamps "d06308b3-f952-401e-9762-020ea5960204")
 			(units
 				(unit
 					(name "A")
@@ -1861,7 +1969,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d99b57d5-9dc0-4530-b44b-c86bdf0af5b7")
+			(tstamps "472d88d3-ed55-4e61-a55c-55d0c26fc67c")
 			(units
 				(unit
 					(name "A")
@@ -1908,7 +2016,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5d1603ea-988a-40de-9198-3ae6ca209583")
+			(tstamps "9eb1dc82-c983-48e5-9d81-34eb53bf8989")
 			(units
 				(unit
 					(name "A")
@@ -1968,7 +2076,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6b235981-b1a3-4807-abf7-4403268ba2c1")
+			(tstamps "515d037f-b173-4e2f-83a6-3295f63b5574")
 			(units
 				(unit
 					(name "A")
@@ -2028,7 +2136,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cc138429-b1ac-4914-bbe7-648e6c36b0f6")
+			(tstamps "b31edf9d-7973-41b6-8f74-e2461b120afb")
 			(units
 				(unit
 					(name "A")
@@ -2085,7 +2193,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b89ba835-7a44-4fe5-9c65-9add00ad9d4c")
+			(tstamps "4c20b670-ccd9-4d17-9229-50dd43bd7313")
 			(units
 				(unit
 					(name "A")
@@ -2139,7 +2247,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5ba9d514-a799-408e-9b57-a3e8fb1ebe6a")
+			(tstamps "8d1ceff3-1533-4f37-9944-e1159503b91e")
 			(units
 				(unit
 					(name "A")
@@ -2193,7 +2301,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1db83aca-e884-492f-9a9e-c10c074141b7")
+			(tstamps "30dc69a5-0810-4f83-a617-152085e77013")
 			(units
 				(unit
 					(name "A")
@@ -2253,7 +2361,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "62503014-78f0-473c-b8bc-5812a42640e4")
+			(tstamps "7bc65a11-607d-4fa2-90ec-46a1ff56a533")
 			(units
 				(unit
 					(name "A")
@@ -2307,7 +2415,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9572d678-4dde-4832-b791-083a80dede75")
+			(tstamps "dda1b1fa-9b1a-4133-9722-6458b9be02f8")
 			(units
 				(unit
 					(name "A")
@@ -2361,7 +2469,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cd370451-1909-426e-b793-a0f8bdcf39b9")
+			(tstamps "a152f02e-7cdf-4c20-bb8e-b9162a0d0e10")
 			(units
 				(unit
 					(name "A")
@@ -2415,7 +2523,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d1d0e458-8ce7-4413-b2c9-693a7888cb8c")
+			(tstamps "bfb95eb6-f070-4f71-bc30-46945e29ca0d")
 			(units
 				(unit
 					(name "A")
@@ -2469,7 +2577,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0e32457d-5e03-43ef-ab2e-4703a503dc95")
+			(tstamps "b43131bc-e8b2-4843-989f-9b6be7cf5381")
 			(units
 				(unit
 					(name "A")
@@ -2523,7 +2631,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9fdbe11e-efe3-4142-b5db-16f6e1c8bf8f")
+			(tstamps "3f961272-723c-4b94-9c37-2f9f30e04d7f")
 			(units
 				(unit
 					(name "A")
@@ -2577,7 +2685,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3beebb55-b8d1-4fea-81e2-6db78c91708d")
+			(tstamps "dd219dee-1607-43e0-a2de-bac46bb5ae60")
 			(units
 				(unit
 					(name "A")
@@ -2631,7 +2739,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1181196a-72d5-4d6c-af2d-8c587c21caca")
+			(tstamps "09c8da81-27e1-44e6-8958-ebcfeac73b65")
 			(units
 				(unit
 					(name "A")
@@ -2685,7 +2793,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ab19cc66-1161-438f-adce-b47cc4b39c3a")
+			(tstamps "4665e00d-1577-41b3-90ab-3c0c9bcb8ac5")
 			(units
 				(unit
 					(name "A")
@@ -2739,7 +2847,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2df2eeae-2312-4098-b630-f2621c3710d5")
+			(tstamps "2c96e75f-c37d-4a95-8592-f8a03ea9cf63")
 			(units
 				(unit
 					(name "A")
@@ -2793,7 +2901,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0d1c26ac-cba2-44fe-9d68-0bb20251f04c")
+			(tstamps "eb78bdfa-d67e-4e60-bbb6-d64ae3ce0f5a")
 			(units
 				(unit
 					(name "A")
@@ -2847,7 +2955,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a108939e-b66b-46a1-89b4-f013272e7c69")
+			(tstamps "e5fbbb83-121b-4e02-9e1a-7417df388e9d")
 			(units
 				(unit
 					(name "A")
@@ -2901,7 +3009,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cb73ad58-004f-4a1e-abd6-57696e56bec9")
+			(tstamps "37b30bf3-5aba-4e0b-9d3a-7f47fa0c32c3")
 			(units
 				(unit
 					(name "A")
@@ -2955,7 +3063,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d2e13ab5-1061-468e-9f9f-5eb12872b869")
+			(tstamps "8d59bb3d-2a9a-4554-a1d4-487b8edd8eed")
 			(units
 				(unit
 					(name "A")
@@ -3009,7 +3117,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "846ac314-1e4b-4deb-b8e6-684499913950")
+			(tstamps "1f239f58-a828-4193-9e2e-e8ecc8faa819")
 			(units
 				(unit
 					(name "A")
@@ -3063,7 +3171,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "047b6c07-8502-41da-9a98-dd42d961ca28")
+			(tstamps "f392e0c5-31de-4415-85dc-1ad63dc141cf")
 			(units
 				(unit
 					(name "A")
@@ -3117,7 +3225,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5d3afdb2-a486-4279-bf58-cc8e0cb2bc07")
+			(tstamps "aa444091-5ee7-4a24-8e7a-69dc9824792a")
 			(units
 				(unit
 					(name "A")
@@ -3171,7 +3279,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c8102e5c-8140-4272-ac3c-f52e4264874e")
+			(tstamps "87da3f1b-6ea7-46d4-ba27-9954febf1482")
 			(units
 				(unit
 					(name "A")
@@ -3225,7 +3333,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "643d63ff-2b7b-4909-9255-f3c8566f5941")
+			(tstamps "c9c13b15-e0be-4b16-9341-91986dc3da8d")
 			(units
 				(unit
 					(name "A")
@@ -3279,7 +3387,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0cbfe19b-ad2d-4cca-9436-0884fc3a608b")
+			(tstamps "4a124daa-1db1-45d0-85aa-339b5609f4be")
 			(units
 				(unit
 					(name "A")
@@ -3333,7 +3441,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "afde6fe8-c9c7-4f9e-914f-49b8d3bd0688")
+			(tstamps "7c46491f-062e-46c6-812b-8e7564c68c63")
 			(units
 				(unit
 					(name "A")
@@ -3387,7 +3495,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "352e11b3-eae3-424b-bad5-3c51ffc2cb52")
+			(tstamps "48875bbb-b7f0-4779-889a-736b257dc4c4")
 			(units
 				(unit
 					(name "A")
@@ -3441,7 +3549,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "32fc79cf-c880-42ea-a80f-0cbb2bf5d26c")
+			(tstamps "33af7a65-d5cd-411e-b583-ac17ccd5faf1")
 			(units
 				(unit
 					(name "A")
@@ -3495,7 +3603,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "60620e73-85fc-4b65-98ac-ff81eead09f9")
+			(tstamps "68de9c38-de50-4b45-af9d-2d93edf325a8")
 			(units
 				(unit
 					(name "A")
@@ -3549,7 +3657,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ec9e98e5-710c-4671-9283-b1c81bd33a85")
+			(tstamps "e767169d-ee58-4f2d-893c-6480c6049238")
 			(units
 				(unit
 					(name "A")
@@ -3603,7 +3711,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "83d95c00-cea2-4eea-aa24-5e4d5f1a555f")
+			(tstamps "55f3af11-3be6-451f-a1e6-4c3ac2eb5824")
 			(units
 				(unit
 					(name "A")
@@ -3657,7 +3765,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "348fa56c-3411-484d-93ec-25c6c8daaab3")
+			(tstamps "fc006ec0-4211-4bf8-b6fa-65b869f9eb37")
 			(units
 				(unit
 					(name "A")
@@ -3711,7 +3819,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9896c3c1-1b6b-4d21-9413-7369d0bb6da4")
+			(tstamps "d78e8c88-18a3-4d6d-a60f-6f9e3c0a57bb")
 			(units
 				(unit
 					(name "A")
@@ -3765,7 +3873,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c57dbccf-bf30-4335-bc61-907d1c78b658")
+			(tstamps "52cda618-a954-4e6a-889a-25d5405f5718")
 			(units
 				(unit
 					(name "A")
@@ -3819,7 +3927,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3e971e2b-97c9-4743-b017-f9f90199554f")
+			(tstamps "f87256fe-80c4-42f6-8c06-c56f73f5d9e0")
 			(units
 				(unit
 					(name "A")
@@ -3873,7 +3981,115 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e77bf957-8b9f-4630-95cd-1ba14c1f3901")
+			(tstamps "75fda4a4-5bc8-458f-94cb-b9b6ef4a6e8f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R26")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "node_rev1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "node_rev1.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1f0ff624-c0bc-44f9-a2c5-6ea586516d0c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R27")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "node_rev1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "node_rev1.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0b2db0fe-598f-4625-ae53-fc69d7ae50d6")
 			(units
 				(unit
 					(name "A")
@@ -3923,7 +4139,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9c138bcc-53f3-4fe7-afe3-5dc1f44d2e8a")
+			(tstamps "bc488ffe-114e-49a7-9725-9900a731341a")
 			(units
 				(unit
 					(name "A")
@@ -3977,7 +4193,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7889345c-6db8-4033-85ef-da82d949d6c6")
+			(tstamps "6727bfa3-bf4c-4c3d-9f50-60aa4b886a03")
 			(units
 				(unit
 					(name "A")
@@ -4074,7 +4290,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d215c3ad-60b2-46c2-9e20-ff38763382b1")
+			(tstamps "3b7dfe44-6042-44e8-9591-7e0344f67b6b")
 			(units
 				(unit
 					(name "A")
@@ -4137,7 +4353,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c21af60d-96d5-437d-829d-132895cdaa53")
+			(tstamps "7ca4a3d4-a2eb-4aaa-a93b-f4d55833810d")
 			(units
 				(unit
 					(name "A")
@@ -4186,7 +4402,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2eba6b0c-9542-46e9-8462-426474c4473a")
+			(tstamps "ed8bf1e9-abe6-464b-b1e7-be645f3938cd")
 			(units
 				(unit
 					(name "A")
@@ -4268,7 +4484,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ab466a17-696c-4a9a-bcf6-f78450f53e78")
+			(tstamps "6c975a4b-53f3-4258-b6ba-d2052ab93a6c")
 			(units
 				(unit
 					(name "A")
@@ -4335,7 +4551,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "11a1bd74-1dd4-4bdc-b791-7f1f95735ec1")
+			(tstamps "1027e073-4e8d-42c2-892a-1a0b7df3d853")
 			(units
 				(unit
 					(name "A")
@@ -4399,7 +4615,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0a473402-fbde-4d3e-8119-76224f92c3fb")
+			(tstamps "da0de9f8-c11d-4a63-a5a8-7aa2e3da52ff")
 			(units
 				(unit
 					(name "A")
@@ -5471,6 +5687,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R3")
 				(pin "1")
 				(pintype "passive")
@@ -6252,6 +6473,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
 				(pin "3")
 				(pinfunction "IO4_3")
@@ -6272,8 +6498,46 @@
 		)
 		(net
 			(code "36")
+			(name "/RS485_LED_RX")
+			(class "Signal")
+			(node
+				(ref "D8")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R26")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/RS485_LED_TX")
+			(class "Signal")
+			(node
+				(ref "D9")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
 			(name "/RS485_RX")
 			(class "Signal")
+			(node
+				(ref "D8")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U1")
 				(pin "14")
@@ -6288,7 +6552,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "39")
 			(name "/RS485_TX")
 			(class "Signal")
 			(node
@@ -6305,7 +6569,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "40")
 			(name "/RS_A")
 			(class "Default")
 			(node
@@ -6327,7 +6591,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "41")
 			(name "/RS_B")
 			(class "Default")
 			(node
@@ -6349,7 +6613,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "42")
 			(name "/SPK_N")
 			(class "Default")
 			(node
@@ -6366,7 +6630,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "43")
 			(name "/SPK_P")
 			(class "Default")
 			(node
@@ -6383,7 +6647,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "44")
 			(name "/SW")
 			(class "Default")
 			(node
@@ -6406,7 +6670,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "45")
 			(name "/TERM")
 			(class "Default")
 			(node
@@ -6422,7 +6686,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "46")
 			(name "/U0RXD")
 			(class "Signal")
 			(node
@@ -6439,7 +6703,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "47")
 			(name "/U0TXD")
 			(class "Signal")
 			(node
@@ -6456,7 +6720,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "48")
 			(name "/VIN")
 			(class "Default")
 			(node
@@ -6488,7 +6752,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "49")
 			(name "/VIN_OR")
 			(class "Default")
 			(node
@@ -6510,7 +6774,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "50")
 			(name "/VIN_SENSE")
 			(class "Signal")
 			(node
@@ -6536,7 +6800,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "51")
 			(name "/VREF")
 			(class "Signal")
 			(node
@@ -6558,7 +6822,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "52")
 			(name "/VREF_DIV")
 			(class "Signal")
 			(node
@@ -6584,7 +6848,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "53")
 			(name "GND")
 			(class "Default")
 			(node
@@ -6693,6 +6957,12 @@
 				(ref "D7")
 				(pin "3")
 				(pinfunction "GND_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "D9")
+				(pin "1")
+				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node

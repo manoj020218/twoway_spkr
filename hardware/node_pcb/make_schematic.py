@@ -188,6 +188,7 @@ def two(lib_id, ref, value, x, y, fp, n1, n2, fx=3.81):
 
 
 JM = "Jenix_Modules:"
+LED1206 = "LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
 R1206 = "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 C1206 = "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 F1206 = "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
@@ -345,6 +346,15 @@ two(R, "R25", "120", 152 * G, 152 * G, R1206, "BUS_A", "TERM")
 jp1 = place("Connector_Generic:Conn_01x02", "JP1", "TERM (last node only)", 160 * G, 152 * G, HDR2)
 connect(jp1, {"1": "TERM", "2": "BUS_B"})
 text("DE (IO4) LOW at boot = receive (R24). F2/F3 + SM712: survive +V wired to A or B by mistake (PTC opens).", 90 * G, 174 * G)
+# RS485 link LEDs, no GPIO (owner 2026-12-24): D8 RX green lit while RO low = bus data arriving (solid with an idle bus =
+# A/B swapped, bias is at the master); D9 TX red lit while DE high = this node answering. Both blinking = link established.
+two(R, "R26", "1k", 96 * G, 180 * G, R1206, "+3V3", "RS485_LED_RX")
+d8 = place("Device:LED", "D8", "GREEN 1206 (RS485 RX)", 104 * G, 180 * G, LED1206)
+connect(d8, {"2": "RS485_LED_RX", "1": "RS485_RX"})
+two(R, "R27", "1k", 116 * G, 180 * G, R1206, "RS485_DE", "RS485_LED_TX")
+d9 = place("Device:LED", "D9", "RED 1206 (RS485 TX)", 124 * G, 180 * G, LED1206)
+connect(d9, {"2": "RS485_LED_TX", "1": "GND"})
+text("D8 RX green: blinks = master data arrives, solid = A/B swapped, off = no bus. D9 TX red: blinks = this node answers.", 90 * G, 186 * G)
 
 for i in range(4):
     place("Mechanical:MountingHole", f"H{i + 1}", "M3", (40 + 6 * i) * G, 160 * G, "MountingHole:MountingHole_3.2mm_M3", fields_dy=(-3.81, 3.81))

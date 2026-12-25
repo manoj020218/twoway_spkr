@@ -224,9 +224,22 @@ A bi-colour LED (common anode to 3V3) fits the same two pins.
   end and has 120 Ω fixed).
 - **Bias**: fitted on the master only (fail-safe idle). Nodes have none.
 - GND is the power return, so all nodes share one ground; no separate G wire needed.
+- **Link LEDs (site diagnosis, owner 2026-12-24)**, no GPIO used, next to BUS OUT:
+  D8 RX green (3V3 - R26 1k - LED - RO) and D9 TX red (DE - R27 1k - LED - GND).
+  Silk: "RX+TX blink = OK". Green part with Vf about 2 V (570 nm), not 525 nm InGaN.
+
+  | RX green | TX red | Meaning |
+  |---|---|---|
+  | off | off | no bus / master off / A or B open |
+  | blinking | blinking | **link OK**: polled and answering |
+  | blinking | off | data arrives, node never answers: address not set, baud, firmware |
+  | mostly solid | any | **A and B swapped** (idle bus reads inverted; bias is on the master) |
+
+  Firmware adds the detail on the STATUS LED (to do in P2): slow blink = no poll for 2 s,
+  fast blink = frames arrive with CRC errors (noise, termination, swapped pair), solid = polled OK.
 - The reusable KiCad block `Smart Nurse Calling system/PCB/lib/Jenix_Blocks.kicad_blocks/RS485_MAX485`
-  is the 5 V MAX485 version; the node needs a 3.3 V variant (no RO divider, PTCs, SM712,
-  IN/OUT terminals). Make it as a second block `RS485_3V3_BUS`.
+  is the 5 V MAX485 version. The 3.3 V version with PTCs, SM712 and the RX/TX LEDs is block
+  `RS485_3V3_STRIP` (SmartCall receiver rev 2.1, one terminal); the node has IN/OUT terminals.
 
 ---
 

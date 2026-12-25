@@ -62,6 +62,9 @@ PLACE = {
     "D7": ("Package_TO_SOT_SMD", "SOT-23", 18.0, 38.0, 0, False),
     "R25": (*R1206, 23.0, 38.0, 90, False),
     "JP1": (HDR, "PinHeader_1x02_P2.54mm_Vertical", 27.0, 36.5, 0, False),
+    # RS485 link LEDs next to BUS OUT (site diagnosis): row 1 RX, row 2 TX
+    "R26": (*R1206, 56.0, 63.0, 0, False), "D8": ("LED_SMD", "LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder", 61.0, 63.0, 180, False),
+    "R27": (*R1206, 56.0, 67.2, 0, False), "D9": ("LED_SMD", "LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder", 61.0, 67.2, 180, False),
     # ---- 3V3 (middle) ----
     "U3": ("Package_TO_SOT_SMD", "SOT-223-3_TabPin2", 37.0, 31.5, 0, False),
     "C5": (*CP5, 33.5, 39.5, 0, False), "C6": (*C1206, 30.5, 26.5, 90, False),
@@ -215,7 +218,7 @@ def main():
         t.SetTextThickness(mm(0.15))
 
     for ref, (lib, name, x, y, rot, bottom) in PLACE.items():
-        if rot == 90 and name.startswith(("R_1206", "C_1206", "Fuse_1206")):
+        if rot in (90, 270) and name.startswith(("R_1206", "C_1206", "Fuse_1206")):
             t = board.FindFootprintByReference(ref).Reference()
             t.SetPosition(at(x, y + 4.4))
             t.SetTextAngleDegrees(90)
@@ -248,6 +251,14 @@ def main():
     board.FindFootprintByReference("SW1").Reference().SetVisible(False)
     board.FindFootprintByReference("C1").Reference().SetPosition(at(23.0, 54.0))
     board.FindFootprintByReference("D4").Reference().SetPosition(at(58.5, 60.2))
+    for ref, (x, y) in {"R26": (56.0, 61.3), "D8": (61.0, 61.3), "R27": (56.0, 65.5), "D9": (61.0, 65.5)}.items():
+        t = board.FindFootprintByReference(ref).Reference()
+        t.SetVisible(True)
+        t.SetTextAngleDegrees(0)
+        t.SetPosition(at(x, y))
+    silk(board, "RX", 65.0, 63.0, 0.8)
+    silk(board, "TX", 65.0, 67.2, 0.8)
+    silk(board, "RX+TX blink = OK", 59.8, 70.3, 0.8)
     board.FindFootprintByReference("C11").Reference().SetPosition(at(89.6, 48.2))
     for p in board.FindFootprintByReference("U5").Pads():      # eSOP-8: pins sit 0.3 mm from the exposed pad
         p.SetLocalClearance(mm(0.25))
