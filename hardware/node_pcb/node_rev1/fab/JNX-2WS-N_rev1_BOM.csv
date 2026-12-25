@@ -27,7 +27,7 @@ Item,Designators,Qty,Value,Package,Mount,Part rule,Spec / note for the assembler
 23,U1,1,ESP32-C3-WROOM-02 (4MB),ESP32-C3-WROOM-02_NoVias,SMT,EXACT PART,"ESP32-C3-WROOM-02 with PCB antenna, 4 MB flash. Not the -02U (IPEX) version. Supplied blank: Jenix flashes the firmware after assembly. Keep the antenna end free of metal.",Espressif ESP32-C3-WROOM-02-N4,Fit
 24,U2,1,LM2596S-5.0,TO-263-5_TabPin3,SMT,EXACT PART,"Buck regulator 5.0 V FIXED version (not ADJ), TO-263-5, input up to 40 V.",LM2596S-5.0 (TI / onsemi),Fit
 25,U3,1,AMS1117-3.3,SOT-223-3_TabPin2,SMT,SPEC MUST MATCH,"3.3 V FIXED LDO, SOT-223, 1 A.",AMS1117-3.3,Fit
-26,U4,1,74AHCT125,SOIC-14_3.9x8.7mm_P1.27mm,SMT,EXACT PART,"74AHCT125 quad buffer, SOIC-14, 5 V supply with TTL inputs (3.3 V to 5 V level shift). Must be AHCT or HCT: AHC / HC / LVC parts do not shift the level.",SN74AHCT125DR or 74AHCT125D,Fit
+26,U4,1,74HCT125 / 74AHCT125,SOIC-14_3.9x8.7mm_P1.27mm,SMT,SPEC MUST MATCH,"Quad buffer with TTL-level inputs at 5 V supply (VIH max 2.0 V), SOIC-14, 74x125 pinout (active-LOW OE). Accepted: 74HCT125 or 74AHCT125, any brand. NOT accepted: 74HC125 / 74AHC125 / 74LVC125 (no level shift) and 74x126 (OE active-HIGH: outputs stay off).","74HCT125D, SN74HCT125DR, SN74AHCT125DR",Fit
 27,U5,1,NS4168,SOIC-8-1EP_HandSolderEP,SMT,EXACT PART,"NS4168 I2S class-D amplifier, eSOP-8 with exposed pad. The exposed pad MUST be soldered to the board (there is a hole under it for soldering from the back).",Nsiway NS4168,Fit
 28,U6,1,MCP6002,SOIC-8_3.9x4.9mm_P1.27mm,SMT,SPEC MUST MATCH,"Dual op-amp, rail-to-rail in/out, 1.8-6 V, SOIC-8, MCP6002 pinout.",MCP6002-I/SN,Fit
 29,U7,1,SP3485 / MAX3485,SOIC-8_3.9x4.9mm_P1.27mm,SMT,EXACT PART,"3.3 V RS485 transceiver, SOIC-8. Do NOT fit MAX485 / SP485 (5 V parts): they do not work at 3.3 V.",SP3485EN-L/TR or MAX3485ESA+,Fit
@@ -47,7 +47,7 @@ Item,Designators,Qty,Value,Package,Mount,Part rule,Spec / note for the assembler
 43,J6,1,PROG (USB-TTL),PinHeader_1x04_P2.54mm_Vertical,THT,GENERIC,"2.54 mm male pin header, straight (programming / service).",,Fit
 44,J8,1,BOOT (IO9 / GND),PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,"2.54 mm male pin header, straight (programming / service).",,Fit
 45,J9,1,REMOTE PTT,PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,2.54 mm male pin header 1x2 (remote PTT).,,Fit
-46,J10,1,"MIC (electret, + / GND)",PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,2.54 mm male pin header 1x2 (electret mic lead).,,Fit
+46,J10,1,MIC 1.25mm 2P (+ / GND),Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical,THT,SPEC MUST MATCH,"Wire-to-board socket 2 pin, 1.25 mm pitch, vertical THT, Molex PicoBlade 53047-0210 footprint (MX1.25 clones OK). Pin 1 = MIC+. Mates the IP-camera style electret mic lead (supplied by Jenix).",Molex 53047-0210 or MX1.25-2P vertical,Fit
 47,JP1,1,TERM (last node only),PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,2.54 mm header 1x2 + one jumper shunt supplied loose (fitted only on the last node of the bus).,,Fit
 48,JP3,1,PWR LINK,PinHeader_1x02_P2.54mm_Vertical,THT,GENERIC,"2.54 mm header 1x2 + one jumper shunt supplied loose (power link, set per site).",,Fit
 49,SW1,1,PTT 12x12,SW_PUSH-12mm,THT,SPEC MUST MATCH,"Tactile switch 12 x 12 mm THT, 4 pin (PTT), with cap.",,Fit
