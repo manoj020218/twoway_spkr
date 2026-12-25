@@ -52,7 +52,7 @@ PLACE = {
     "D6": ("LED_THT", "LED_D5.0mm", 55.5, 13.5, 0, False),
     "R7": (*R1206, 63.0, 4.5, 0, False), "R8": (*R1206, 63.0, 13.5, 0, False),
     # ---- mic (top-right) ----
-    "J10": (HDR, "PinHeader_1x02_P2.54mm_Vertical", W - 4.0, 9.0, 0, False),
+    "J10": ("Connector_Molex", "Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical", W - 4.0, 9.6, 270, False),   # 1.25 mm mic plug
     "U6": ("Package_SO", "SOIC-8_3.9x4.9mm_P1.27mm", 83.0, 13.5, 0, False),
     "C13": (*CP5, 90.0, 19.5, 0, False),
     # ---- RS485 (left, under the module) ----

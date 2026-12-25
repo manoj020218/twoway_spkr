@@ -74,7 +74,7 @@ Problems found in the client spec and fixed in v2 (tell the client these when we
 | Node MCU | **ESP32-C3-WROOM-02** module | Cheaper than SuperMini + extras, good PCB antenna, hand-solderable. Same module as SmartCall receiver rev 2 (proven footprint, flashing header, strap resistors) |
 | Master MCU | **ESP32-S3-WROOM-1-N8R2** | One per site: web UI, MP3 bell files, scheduling, PSRAM for buffers, enough pins for codec + HMI |
 | Bluetooth | BLE only (installer setup: address, role, Wi-Fi) | The C3 has no Classic BT |
-| Node speaker amp | **NS4168** I2S class-D mono amp (eSOP-8), 5 V, 2.5 W into 4 Ω, **fed through a 74AHCT125** | Digital input (no DAC, no hiss), cheap, hand-solderable. Its logic inputs need 0.7 × VDD = 3.5 V at 5 V (datasheet V1.2), so the C3's 3.3 V I2S lines go through a 5 V AHCT buffer |
+| Node speaker amp | **NS4168** I2S class-D mono amp (eSOP-8), 5 V, 2.5 W into 4 Ω, **fed through a 74HCT125 / 74AHCT125** (either: same pinout, TTL inputs; HCT is the easy-to-buy one) | Digital input (no DAC, no hiss), cheap, hand-solderable. Its logic inputs need 0.7 × VDD = 3.5 V at 5 V (datasheet V1.2), so the C3's 3.3 V I2S lines go through a 5 V AHCT buffer |
 | Node mic | **6 mm electret (-42 dB) + rail-to-rail dual op-amp on 3.3 V** (TLV9002 / MCP6002 class): stage 1 preamp + band-pass, stage 2 buffered bias | About ₹35 against a CCTV mic module + 12 V feed + hand box. Output can never exceed 3.3 V |
 | Audio format | **Downlink 16 kHz ADPCM (64 kbit/s)**, **uplink 8 kHz ADPCM (32 kbit/s)**, 20 ms frames. Optional **music mode 24 kHz down (96 kbit/s)** for songs | 16 kHz = 8 kHz audio band, good for speech and fine for songs on a 3 W speaker; 24 kHz still fits 250 kbit/s (fewer polls per cycle). Firmware only, no hardware change |
 | RS485 transceiver | **3.3 V part, SOIC-8** (SP3485/MAX3485 class; THVD1400 if the client insists) | No 5 V divider. 32 nodes = 32 unit loads: a 1-UL part is enough |
@@ -171,8 +171,8 @@ BUCK OUT 5.0 V ── 470 µF / 10 V + 100 nF ──┬── amp VDD (+ 100 µF
 | Amp pin | Connect to |
 |---|---|
 | BCLK / LRCK / DIN | GPIO5 / GPIO6 / GPIO7 |
-| CTRL | GPIO10 + 10 k to GND → 74AHCT125 → 100 R → CTRL. 0 V = off (boot), 5 V = right channel |
-| BCLK / LRCK / DIN (5 V) | each through the 74AHCT125 and a 100 R series resistor (datasheet circuit) |
+| CTRL | GPIO10 + 10 k to GND → 74HCT125 → 100 R → CTRL. 0 V = off (boot), 5 V = right channel |
+| BCLK / LRCK / DIN (5 V) | each through the 74HCT125 / 74AHCT125 and a 100 R series resistor (datasheet circuit) |
 | VDD | 5 V, 100 µF + 100 nF at the pin |
 | OUT+ / OUT– | 2-pin terminal → speaker 4–8 Ω, 3 W (bridged: never tie an output to GND) |
 
@@ -183,7 +183,7 @@ runs on bus power and the master reports a long bus (section 5.2).
 
 ```
 3V3 ── 100 R ──┬── 47 µF            (clean mic supply)
-               └── 2.2 k ──┬── electret capsule (+)       capsule (–) to mic GND
+               └── 2.2 k ──┬── J10 pin 1 → electret lead (+)  J10 pin 2 = GND (1.25 mm plug, IP-camera mic)
                            └── 1 µF ── stage 1 input
 Stage 1: non-inverting preamp, gain ~100 (40 dB), band-pass ~150 Hz – 3.8 kHz,
          biased at VREF; output → 1 k → GPIO0, 4.7 nF to GND
@@ -360,9 +360,9 @@ per master.
 | Qty | Part | Note |
 |---|---|---|
 | 1 | ESP32-C3-WROOM-02 | |
-| 1 | NS4168 I2S amp (eSOP-8) + 74AHCT125 (SOIC-14) level shifter | |
+| 1 | NS4168 I2S amp (eSOP-8) + 74HCT125 or 74AHCT125 (SOIC-14) level shifter; NOT HC / AHC / LVC / x126 | |
 | 1 | Dual rail-to-rail op-amp SOIC-8 (TLV9002 / MCP6002 class) | Mic preamp + VREF |
-| 1 | 6 mm electret capsule, -42 dB | |
+| 1 | Electret mic on a lead with 1.25 mm 2-pin plug (IP-camera type), plugs into J10 (PicoBlade 53047 / MX1.25 socket) | |
 | 1 | 3.3 V RS485 transceiver SOIC-8 (SP3485 class) | |
 | 1 | SM712 TVS (SOT-23) + 2 × PTC 1206 50 mA | Bus A/B protection |
 | 1 | LM2596S-5.0 (TO-263-5) + 33 µH 12×12 inductor + SS34 + 220 µF | 40 V part |

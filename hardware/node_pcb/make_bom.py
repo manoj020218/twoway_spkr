@@ -28,8 +28,10 @@ NOTES = {
                "the firmware after assembly. Keep the antenna end free of metal.", "Espressif ESP32-C3-WROOM-02-N4", "Fit"),
     "U2": (EX, "Buck regulator 5.0 V FIXED version (not ADJ), TO-263-5, input up to 40 V.", "LM2596S-5.0 (TI / onsemi)", "Fit"),
     "U3": (SP, "3.3 V FIXED LDO, SOT-223, 1 A.", "AMS1117-3.3", "Fit"),
-    "U4": (EX, "74AHCT125 quad buffer, SOIC-14, 5 V supply with TTL inputs (3.3 V to 5 V level shift). Must be AHCT or HCT: "
-               "AHC / HC / LVC parts do not shift the level.", "SN74AHCT125DR or 74AHCT125D", "Fit"),
+    "U4": (SP, "Quad buffer with TTL-level inputs at 5 V supply (VIH max 2.0 V), SOIC-14, 74x125 pinout (active-LOW OE). "
+               "Accepted: 74HCT125 or 74AHCT125, any brand. NOT accepted: 74HC125 / 74AHC125 / 74LVC125 (no level shift) "
+               "and 74x126 (OE active-HIGH: outputs stay off).",
+           "74HCT125D, SN74HCT125DR, SN74AHCT125DR", "Fit"),
     "U5": (EX, "NS4168 I2S class-D amplifier, eSOP-8 with exposed pad. The exposed pad MUST be soldered to the board "
                "(there is a hole under it for soldering from the back).", "Nsiway NS4168", "Fit"),
     "U6": (SP, "Dual op-amp, rail-to-rail in/out, 1.8-6 V, SOIC-8, MCP6002 pinout.", "MCP6002-I/SN", "Fit"),
@@ -62,7 +64,9 @@ NOTES = {
                "Pluggable 5.08 terminal accepted if the footprint matches.", "", "Fit"),
     "J3": (SP, "DC jack 2.1 mm, centre pin positive, horizontal THT (DC-005 style, BarrelJack_Horizontal footprint).", "", "Fit"),
     "J4": (SP, "Screw terminal 2 pin, 5.08 mm pitch (speaker).", "", "Fit"),
-    "J10": (GN, "2.54 mm male pin header 1x2 (electret mic lead).", "", "Fit"),
+    "J10": (SP, "Wire-to-board socket 2 pin, 1.25 mm pitch, vertical THT, Molex PicoBlade 53047-0210 footprint "
+                "(MX1.25 clones OK). Pin 1 = MIC+. Mates the IP-camera style electret mic lead (supplied by Jenix).",
+            "Molex 53047-0210 or MX1.25-2P vertical", "Fit"),
     "J9": (GN, "2.54 mm male pin header 1x2 (remote PTT).", "", "Fit"),
     "JP1": (GN, "2.54 mm header 1x2 + one jumper shunt supplied loose (fitted only on the last node of the bus).", "", "Fit"),
     "JP3": (GN, "2.54 mm header 1x2 + one jumper shunt supplied loose (power link, set per site).", "", "Fit"),

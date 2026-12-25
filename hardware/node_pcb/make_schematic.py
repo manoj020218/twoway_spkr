@@ -5,7 +5,7 @@
 Follows PROJECT_MASTER.md v2 (sections 3 and 4), with the owner's decisions of 2026-12-24:
 - power from the bus pair OR a local 12 V adapter (diode-OR), 12 V normal, 24 V allowed; JP3 splits power segments
 - LM2596S-5.0 buck (40 V part, 28 V max in service), AMS1117-3.3 for the module / transceiver / mic
-- NS4168 I2S class-D amp. Its inputs need 0.7 x VDD (3.5 V at 5 V), so a 74AHCT125 lifts the 3.3 V I2S lines to 5 V
+- NS4168 I2S class-D amp. Its inputs need 0.7 x VDD (3.5 V at 5 V), so a 74HCT125 / 74AHCT125 (TTL inputs, VIH 2.0 V) lifts the 3.3 V I2S lines to 5 V
 - electret mic + MCP6002 preamp, 3.3 V RS485 transceiver with PTC + SM712 protection, PTT button + remote PTT header
 - flashing exactly as the SmartCall receiver rev 2: PROG (GND TX RX 5V) + separate EN/GND and IO9/GND pairs
 Connections are net labels and power symbols on short stubs, so ERC checks every pin.
@@ -290,8 +290,8 @@ text("Flash: jumper cap on J8 (IO9-GND), short J5 (EN-GND) once, flash, remove t
 text("J6: 1 GND, 2 TX (to adapter RX), 3 RX (to adapter TX), 4 5V. Unplug the bus / DC jack while the adapter powers the board.", 4 * G, 144 * G)
 
 # =============== speaker amp: 74AHCT125 level shift + NS4168 ===============
-text("SPEAKER: I2S 3.3 V -> 74AHCT125 (5 V out) -> NS4168 class-D (5 V, 2.5 W into 4 ohm). Inputs need 0.7 x VDD = 3.5 V.", 90 * G, 30 * G, 1.5)
-u4 = place("Jenix_Node:74AHCT125", "U4", "74AHCT125", 100 * G, 44 * G, "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+text("SPEAKER: I2S 3.3 V -> 74HCT125 or 74AHCT125 (5 V out) -> NS4168 class-D (5 V, 2.5 W into 4 ohm). Inputs need 0.7 x VDD = 3.5 V.", 90 * G, 30 * G, 1.5)
+u4 = place("Jenix_Node:74AHCT125", "U4", "74HCT125 / 74AHCT125", 100 * G, 44 * G, "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
 connect(u4, {"2": "I2S_BCLK", "5": "I2S_LRCK", "9": "I2S_DOUT", "12": "AMP_EN", "1": "GND", "4": "GND", "10": "GND", "13": "GND",
              "3": "BCLK_5V", "6": "LRCK_5V", "8": "DOUT_5V", "11": "CTRL_5V", "14": "+5V", "7": "GND"})
 two(C, "C10", "100nF", 112 * G, 54 * G, C1206, "+5V", "GND")
@@ -309,11 +309,12 @@ text("AMP_EN (IO10) LOW at boot (R15) -> CTRL 0 V = amp off, no pop. HIGH -> CTR
 text("in both I2S slots. Outputs are bridged: never connect a speaker wire to GND. R11-R14 100R per the datasheet circuit.", 90 * G, 66 * G)
 
 # =============== mic: electret + MCP6002 ===============
-text("MIC: electret (J10, capsule soldered in or on 2 wires) -> MCP6002 stage A gain ~220, 160 Hz - 3.3 kHz -> IO0 ADC.", 90 * G, 76 * G, 1.5)
+text("MIC: electret on a lead, IP-camera type 1.25 mm 2-pin plug (J10) -> MCP6002 stage A gain ~220, 160 Hz - 3.3 kHz -> IO0 ADC.", 90 * G, 76 * G, 1.5)
 two(R, "R16", "100", 96 * G, 86 * G, R1206, "+3V3", "MIC_VCC")
 two(CP, "C13", "47uF 16V", 102 * G, 86 * G, "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", "MIC_VCC", "GND")
 two(R, "R17", "2.2k", 108 * G, 86 * G, R1206, "MIC_VCC", "MIC_P")
-j10 = place("Connector_Generic:Conn_01x02", "J10", "MIC (electret, + / GND)", 116 * G, 86 * G, HDR2)
+j10 = place("Connector_Generic:Conn_01x02", "J10", "MIC 1.25mm 2P (+ / GND)", 116 * G, 86 * G,
+            "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical")   # IP-camera mic lead plugs in
 connect(j10, {"1": "MIC_P", "2": "GND"})
 two(C, "C14", "1uF", 124 * G, 86 * G, C1206, "MIC_P", "MIC_IN")
 two(R, "R18", "100k", 130 * G, 86 * G, R1206, "MIC_IN", "VREF")
